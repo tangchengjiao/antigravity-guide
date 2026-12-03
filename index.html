@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemini Pro &amp; Antigravity 安装与使用指南 · 见舟手记</title>
-  <meta name="description" content="见舟免费整理分享的 Gemini Pro 与 Antigravity 安装使用教程：支持四段卡密本地拆解、6 位 2FA 动态码实时计算、RT 免密直登步骤与高频报错自助排障。" />
+  <title>Gemini Pro &amp; Antigravity 保姆级安装与使用指南 · 见舟手记</title>
+  <meta name="description" content="见舟免费整理分享的 Gemini Pro 与 Antigravity 保姆级图文教程：含四段卡密本地拆解、6 位 2FA 动态码实时计算、TUN 网络配置、Cockpit Tools RT 直登、Google 扫码年龄验证与改区填表全流程。" />
   <style>
     :root {
       /* 东方宣纸与墨韵色系 */
@@ -77,24 +77,24 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(246, 243, 236, 0.88);
+      background: rgba(246, 243, 236, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-decoration: none;
       color: var(--ink);
       flex-shrink: 0;
@@ -112,7 +112,7 @@
     }
     .nav-brand-name {
       font-family: var(--serif);
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.06em;
     }
@@ -133,7 +133,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -141,30 +141,24 @@
     .nav-link {
       text-decoration: none;
       color: var(--ink-2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
       transition: background-color 0.16s ease, color 0.16s ease;
     }
-    .nav-link:hover {
-      background: var(--teal-tint);
-      color: var(--teal);
-    }
-    .nav-link.active {
-      background: var(--teal);
-      color: #fcfbf8;
-    }
+    .nav-link:hover { background: var(--teal-tint); color: var(--teal); }
+    .nav-link.active { background: var(--teal); color: #fcfbf8; }
 
     /* 主容器 */
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 16px 72px;
+      padding: 26px 16px 72px;
     }
 
-    /* Hero 书卷卷首 */
+    /* Hero 卷首 */
     .hero-banner {
       background: var(--card);
       border: 1px solid var(--line);
@@ -178,9 +172,7 @@
     .hero-banner::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--teal) 0%, #3a757e 55%, var(--cinnabar) 100%);
     }
@@ -225,27 +217,42 @@
       margin: 0;
       color: var(--ink-2);
       font-size: 14px;
-      max-width: 720px;
+      max-width: 760px;
     }
-    .hero-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 16px;
+      padding-top: 15px;
       border-top: 1px dashed var(--line-strong);
-      font-size: 12.5px;
-      color: var(--ink-3);
     }
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .roadmap-node {
+      text-decoration: none;
       background: var(--card-soft);
       border: 1px solid var(--line);
-      padding: 3px 10px;
-      border-radius: 6px;
-      color: var(--ink-2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .roadmap-node:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .roadmap-step {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+    }
+    .roadmap-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     /* 通用章节面板 */
@@ -302,6 +309,8 @@
     .badge-plum { background: var(--plum-tint); border: 1px solid var(--plum-border); color: var(--plum); }
     .badge-teal { background: var(--teal-tint); border: 1px solid var(--teal-border); color: var(--teal); }
     .badge-ochre { background: var(--ochre-tint); border: 1px solid var(--ochre-border); color: var(--ochre); }
+    .badge-jade { background: var(--jade-tint); border: 1px solid var(--jade-border); color: var(--jade); }
+    .badge-cinnabar { background: var(--cinnabar-tint); border: 1px solid var(--cinnabar-border); color: var(--cinnabar); }
 
     /* 卡密格式解剖条 */
     .anatomy-box {
@@ -311,11 +320,7 @@
       padding: 13px 15px;
       margin-bottom: 14px;
     }
-    .anatomy-caption {
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin-bottom: 9px;
-    }
+    .anatomy-caption { font-size: 12.5px; color: var(--ink-2); margin-bottom: 9px; }
     .anatomy-track {
       display: flex;
       flex-wrap: wrap;
@@ -473,30 +478,291 @@
       color: var(--jade);
       line-height: 1.1;
     }
-    .totp-countdown {
-      font-variant-numeric: tabular-nums;
-      font-size: 12.5px;
-      color: var(--jade);
-      font-weight: 600;
-    }
+    .totp-countdown { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--jade); font-weight: 600; }
     .totp-countdown.expiring { color: var(--cinnabar); }
 
-    /* 步骤列表与下载卡片 */
-    .step-ol {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--ink-2);
-      font-size: 13.8px;
+    /* ---------------- 保姆级图文仿真组件 ---------------- */
+    .visual-stage {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
     }
+    .stage-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--teal);
+      color: #fcfbf8;
+      letter-spacing: 0.04em;
+    }
+    .step-pill.plum { background: var(--plum); }
+    .step-pill.jade { background: var(--jade); }
+    .step-pill.ochre { background: var(--ochre); }
+    .step-pill.cinnabar { background: var(--cinnabar); }
+
+    /* 仿真窗口外框 */
+    .ui-window {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(28, 36, 41, 0.06);
+    }
+    .ui-titlebar {
+      background: #f1ede4;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+    .ui-dots { display: inline-flex; gap: 5px; }
+    .ui-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #d6cebe; }
+    .ui-dots i:nth-child(1) { background: #e07a6a; }
+    .ui-dots i:nth-child(2) { background: #e2b857; }
+    .ui-dots i:nth-child(3) { background: #67ad8b; }
+    .ui-body { padding: 14px; }
+
+    /* TUN 代理软件仿真图 */
+    .proxy-sim-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .proxy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .proxy-row:last-child { margin-bottom: 0; }
+    .proxy-row.highlight-good {
+      border: 1.8px solid var(--jade);
+      background: var(--jade-tint);
+    }
+    .mode-pills { display: inline-flex; gap: 4px; background: #ede7da; padding: 3px; border-radius: 6px; }
+    .mode-pill { padding: 2px 8px; border-radius: 4px; font-size: 11.5px; color: var(--ink-3); }
+    .mode-pill.on { background: var(--jade); color: #fff; font-weight: 700; }
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--jade);
+    }
+    .toggle-track {
+      width: 36px; height: 20px; border-radius: 999px; background: var(--jade);
+      position: relative; display: inline-block;
+    }
+    .toggle-track::after {
+      content: ""; position: absolute; right: 2px; top: 2px;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    }
+    .node-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .node-chip {
+      padding: 4px 9px; border-radius: 6px; font-size: 11.8px; font-weight: 600;
+      border: 1px solid var(--line); background: var(--card);
+    }
+    .node-chip.ok { background: var(--jade-tint); border-color: var(--jade-border); color: var(--jade); }
+    .node-chip.ban { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); color: var(--cinnabar); text-decoration: line-through; }
+
+    /* Cockpit 4 步连环仿真图 */
+    .flow-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .flow-card {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .flow-card-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mini-ui {
+      background: var(--card-soft);
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      padding: 10px 11px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .ui-btn-mock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--plum);
+      background: var(--plum-tint);
+      color: var(--plum);
+    }
+    .ui-btn-mock.jade {
+      border-color: var(--jade);
+      background: var(--jade-tint);
+      color: var(--jade);
+    }
+    .ui-btn-mock.teal {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      color: var(--teal);
+    }
+    .ui-badge-pro {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--jade);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* 手机扫码年龄验证 4 步图解 */
+    .age-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .age-step-card {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .age-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--plum);
+    }
+    .age-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .age-mock-canvas {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .age-step-desc {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* 手机扫码防坑红黑榜 */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .pitfall-item {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--cinnabar);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .pitfall-item strong { color: var(--cinnabar); display: block; margin-bottom: 3px; }
+    .pitfall-fix { color: var(--jade); font-weight: 600; }
+
+    /* 改区填表仿真图 */
+    .form-mock {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 15px 16px;
+      margin: 12px 0;
+    }
+    .form-row-sim {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 12.5px;
+    }
+    .form-row-sim:last-child { border-bottom: none; padding-bottom: 0; }
+    .form-label-sim { font-weight: 700; color: var(--ink); }
+    .form-input-sim {
+      background: var(--card-soft);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 12.2px;
+    }
+
+    /* 步骤列表与下载卡片 */
+    .step-ol { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 13.8px; }
     .step-ol li { margin-bottom: 8px; }
     .step-ol li:last-child { margin-bottom: 0; }
 
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
-      margin: 14px 0;
-    }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 14px 0; }
     .dl-card {
       background: var(--card-soft);
       border: 1px solid var(--line);
@@ -511,23 +777,13 @@
     .dl-sub { font-size: 11.8px; color: var(--ink-3); margin-top: 3px; }
     .dl-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .dl-btn-main {
-      background: var(--teal);
-      color: #fcfbf8 !important;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
+      background: var(--teal); color: #fcfbf8 !important; padding: 5px 11px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none;
     }
     .dl-btn-main:hover { background: var(--teal-hover); }
     .dl-btn-sub {
-      background: var(--card);
-      color: var(--ink-2) !important;
-      border: 1px solid var(--line-strong);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 11.8px;
-      text-decoration: none;
+      background: var(--card); color: var(--ink-2) !important; border: 1px solid var(--line-strong);
+      padding: 5px 10px; border-radius: 6px; font-size: 11.8px; text-decoration: none;
     }
     .dl-btn-sub:hover { border-color: var(--teal); color: var(--teal) !important; }
 
@@ -557,19 +813,6 @@
     }
 
     /* 防填错三选项卡示意 */
-    .mockup-wrap {
-      background: var(--card-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 15px;
-      margin: 14px 0;
-    }
-    .mockup-caption {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 11px;
-    }
     .tab-sim {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -584,17 +827,10 @@
       background: var(--card);
       color: var(--ink-3);
     }
-    .tab-sim-item.wrong {
-      border-color: var(--cinnabar-border);
-      color: var(--cinnabar);
-      background: var(--cinnabar-tint);
-    }
+    .tab-sim-item.wrong { border-color: var(--cinnabar-border); color: var(--cinnabar); background: var(--cinnabar-tint); }
     .tab-sim-item.correct {
-      border: 2px solid var(--plum);
-      background: var(--plum-tint);
-      color: var(--plum);
-      font-weight: 700;
-      box-shadow: 0 3px 10px rgba(91, 62, 122, 0.12);
+      border: 2px solid var(--plum); background: var(--plum-tint); color: var(--plum);
+      font-weight: 700; box-shadow: 0 3px 10px rgba(91, 62, 122, 0.12);
     }
 
     .warn-callout {
@@ -609,45 +845,32 @@
     }
     .warn-callout strong { color: var(--cinnabar); }
 
-    /* 2FA 对比示范 */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-      margin-top: 13px;
-    }
-    .compare-box {
+    .tip-callout {
+      background: var(--jade-tint);
+      border: 1px solid var(--jade-border);
+      border-left: 4px solid var(--jade);
       border-radius: var(--radius-sm);
-      padding: 15px;
-      border: 1px solid var(--line);
+      padding: 11px 14px;
+      font-size: 12.8px;
+      color: #164937;
+      margin-top: 12px;
     }
+
+    /* 2FA 对比示范 */
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-top: 13px; }
+    .compare-box { border-radius: var(--radius-sm); padding: 15px; border: 1px solid var(--line); }
     .compare-box.wrong-box { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); }
     .compare-box.right-box { background: var(--jade-tint); border-color: var(--jade-border); }
-    .compare-head {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .compare-head { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .wrong-box .compare-head { color: var(--cinnabar); }
     .right-box .compare-head { color: var(--jade); }
     .google-mock {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 9px;
-      font-size: 12.5px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; margin-top: 9px; font-size: 12.5px;
     }
     .google-opt {
-      padding: 8px 10px;
-      border-radius: 6px;
-      margin-bottom: 7px;
-      border: 1px solid var(--line);
-      background: var(--card-soft);
-      line-height: 1.5;
+      padding: 8px 10px; border-radius: 6px; margin-bottom: 7px;
+      border: 1px solid var(--line); background: var(--card-soft); line-height: 1.5;
     }
     .google-opt:last-child { margin-bottom: 0; }
     .google-opt.opt-bad { border-color: var(--cinnabar-border); background: #fff9f8; color: #7f291c; }
@@ -655,37 +878,15 @@
 
     /* 跳过辅助手机号模拟弹窗 */
     .skip-phone-box {
-      margin-top: 14px;
-      border-radius: var(--radius-sm);
-      padding: 15px 17px;
-      background: var(--teal-tint);
-      border: 1px solid var(--teal-border);
+      margin-top: 14px; border-radius: var(--radius-sm); padding: 15px 17px;
+      background: var(--teal-tint); border: 1px solid var(--teal-border);
     }
-    .skip-phone-head {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--teal);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .skip-phone-desc {
-      font-size: 13px;
-      color: var(--ink-2);
-      margin-bottom: 12px;
-    }
+    .skip-phone-head { font-size: 14px; font-weight: 800; color: var(--teal); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .skip-phone-desc { font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
     .g-skip-mock {
-      background: #ffffff;
-      color: #1f1f1f;
-      border-radius: 12px;
-      padding: 16px 18px;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 16px;
-      align-items: center;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 4px 14px rgba(28, 36, 41, 0.08);
+      background: #ffffff; color: #1f1f1f; border-radius: 12px; padding: 16px 18px;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: center;
+      border: 1px solid var(--line-strong); box-shadow: 0 4px 14px rgba(28, 36, 41, 0.08);
     }
     .g-skip-left .g-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; display: inline-block; }
     .g-skip-left .g-title { font-size: 16px; font-weight: 700; color: #1f1f1f; margin-bottom: 4px; }
@@ -700,33 +901,23 @@
     .g-fake-input { border: 1px solid #c4c7c5; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; color: #80868b; background: #f8fafd; }
     .g-skip-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 4px; }
     .g-btn-cancel {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      color: #0b57d0; background: #e8f0fe; border: 2px solid var(--jade);
-      box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.18);
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; color: #0b57d0; background: #e8f0fe;
+      border: 2px solid var(--jade); box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.18);
     }
     .g-btn-save { padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #9aa0a6; background: #f1f3f4; }
 
-    /* 四大排障卡片 */
-    .trouble-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-    }
+    /* 排障卡片 */
+    .trouble-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
     .trouble-card {
-      background: var(--card-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 11px;
+      background: var(--card-soft); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
     }
     .trouble-card.t-cinnabar { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); }
     .trouble-card.t-plum { background: var(--plum-tint); border-color: var(--plum-border); }
     .trouble-card.t-ochre { background: var(--ochre-tint); border-color: var(--ochre-border); }
     .trouble-card.t-teal { background: var(--teal-tint); border-color: var(--teal-border); }
+    .trouble-card.span-2 { grid-column: 1 / -1; }
     .t-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.45; }
     .t-desc { font-size: 13px; color: var(--ink-2); margin: 0; }
     .t-list { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); }
@@ -737,7 +928,6 @@
     .contact-panel {
       background: linear-gradient(180deg, #fcfbf8 0%, #f5f0e5 100%);
       border: 1px solid var(--line-strong);
-      position: relative;
     }
     .boundary-notice {
       background: var(--ochre-tint);
@@ -752,210 +942,88 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .boundary-text {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      flex: 1;
-      min-width: 240px;
-    }
+    .boundary-text { font-size: 13.5px; color: var(--ink-2); flex: 1; min-width: 240px; }
     .boundary-text strong.em-red { color: var(--cinnabar); }
-    .wechat-quick {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .wechat-quick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .wx-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-family: var(--mono);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--teal);
+      display: inline-flex; align-items: center; gap: 6px; background: #ffffff;
+      border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 12px;
+      font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--teal);
     }
 
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-    }
+    .qr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
     .qr-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .qr-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--teal-border);
-      box-shadow: 0 8px 20px rgba(29, 78, 86, 0.08);
-    }
-    .qr-card.qr-featured {
-      border-color: var(--teal-border);
-      background: linear-gradient(180deg, #ffffff 0%, #f4f9f9 100%);
-    }
-    .qr-channel-tag {
-      font-family: var(--serif);
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .qr-card:hover { transform: translateY(-2px); border-color: var(--teal-border); box-shadow: 0 8px 20px rgba(29, 78, 86, 0.08); }
+    .qr-card.qr-featured { border-color: var(--teal-border); background: linear-gradient(180deg, #ffffff 0%, #f4f9f9 100%); }
+    .qr-channel-tag { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink); }
     .qr-img-wrap {
-      width: 142px;
-      height: 142px;
-      padding: 6px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      cursor: zoom-in;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      width: 142px; height: 142px; padding: 6px; border-radius: 10px;
+      background: #ffffff; border: 1px solid var(--line); cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .qr-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 4px;
-    }
-    .qr-id {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--teal);
-    }
-    .qr-hint {
-      font-size: 11.5px;
-      color: var(--ink-3);
-      line-height: 1.4;
-    }
-    .qr-mini-btn {
-      padding: 4px 10px;
-      font-size: 11.5px;
-      border-radius: 6px;
-    }
+    .qr-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+    .qr-id { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--teal); }
+    .qr-hint { font-size: 11.5px; color: var(--ink-3); line-height: 1.4; }
+    .qr-mini-btn { padding: 4px 10px; font-size: 11.5px; border-radius: 6px; }
 
     /* 页脚 */
-    .site-footer {
-      text-align: center;
-      padding: 20px 10px 8px;
-      color: var(--ink-3);
-      font-size: 12.5px;
-    }
+    .site-footer { text-align: center; padding: 20px 10px 8px; color: var(--ink-3); font-size: 12.5px; }
     .footer-sign {
-      font-family: var(--serif);
-      color: var(--ink-2);
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--serif); color: var(--ink-2); font-size: 14px;
+      letter-spacing: 0.08em; margin-bottom: 6px; display: inline-flex; align-items: center; gap: 8px;
     }
-    .site-footer a {
-      color: var(--teal);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .site-footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
     .site-footer a:hover { text-decoration: underline; }
 
     /* 二维码大图灯箱 */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 36, 41, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(28, 36, 41, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
     }
     .lightbox.open { display: flex; }
     .lightbox-card {
-      background: #fcfbf8;
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      padding: 20px 22px;
-      max-width: 340px;
-      width: 100%;
-      text-align: center;
+      background: #fcfbf8; border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 20px 22px; max-width: 340px; width: 100%; text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    .lightbox-title {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
+    .lightbox-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
     .lightbox-card img {
-      width: 240px;
-      height: 240px;
-      max-width: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 8px;
+      width: 240px; height: 240px; max-width: 100%; object-fit: contain;
+      border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 8px;
     }
-    .lightbox-sub {
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin: 10px 0 14px;
-    }
+    .lightbox-sub { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 14px; }
 
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--teal);
-      color: #fcfbf8;
-      font-weight: 600;
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease;
-      z-index: 1100;
-      box-shadow: 0 10px 26px rgba(29, 78, 86, 0.28);
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: var(--teal); color: #fcfbf8; font-weight: 600; padding: 9px 20px;
+      border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none;
+      transition: opacity 0.18s ease; z-index: 1100; box-shadow: 0 10px 26px rgba(29, 78, 86, 0.28);
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 780px) {
+    @media (max-width: 840px) {
+      .age-flow-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-strip { grid-template-columns: repeat(2, 1fr); }
       .qr-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
-      .result-grid, .dl-grid, .compare-grid, .trouble-grid, .tab-sim, .g-skip-mock {
+      .result-grid, .dl-grid, .compare-grid, .trouble-grid, .tab-sim, .g-skip-mock,
+      .proxy-sim-grid, .flow-steps-grid, .pitfall-grid {
         grid-template-columns: 1fr;
       }
-      .hero-banner, .panel { padding: 18px 16px; }
+      .form-row-sim { grid-template-columns: 1fr; gap: 4px; }
+      .hero-banner, .panel { padding: 18px 15px; }
       .hero-title { font-size: 22px; }
       .nav-inner { padding: 9px 12px; }
-      .nav-brand-name { font-size: 15px; }
     }
-    @media (max-width: 440px) {
-      .qr-grid { grid-template-columns: 1fr; }
+    @media (max-width: 480px) {
+      .age-flow-grid, .qr-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -972,13 +1040,15 @@
           </svg>
         </span>
         <span class="nav-brand-name">见舟手记</span>
-        <span class="seal-stamp">免费教程</span>
+        <span class="seal-stamp">保姆级图解</span>
       </a>
       <div class="nav-links">
         <a class="nav-link active" href="#parser">卡密拆解</a>
-        <a class="nav-link" href="#method-rt">RT 免密直登</a>
-        <a class="nav-link" href="#method-web">网页 2FA</a>
-        <a class="nav-link" href="#troubleshoot">自助排障</a>
+        <a class="nav-link" href="#network">网络准备</a>
+        <a class="nav-link" href="#method-rt">RT直登</a>
+        <a class="nav-link" href="#method-web">网页2FA</a>
+        <a class="nav-link" href="#age-verify">扫码过年龄</a>
+        <a class="nav-link" href="#troubleshoot">排障改区</a>
         <a class="nav-link" href="#contact">关于见舟</a>
       </div>
     </div>
@@ -990,7 +1060,7 @@
       <div class="hero-kicker">
         <div class="author-tag">
           <span class="seal-stamp">见舟整理</span>
-          <span>公开安装与使用教程 · 免费分享给有需要的朋友</span>
+          <span>公开安装与使用教程 · 零基础小白照图一步步操作</span>
         </div>
         <div class="trust-pill">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1001,14 +1071,33 @@
         </div>
       </div>
 
-      <h1 class="hero-title">Gemini Pro &amp; Antigravity 安装与使用指南</h1>
+      <h1 class="hero-title">Gemini Pro &amp; Antigravity 保姆级安装与使用指南</h1>
       <p class="hero-sub">
-        一站式整理四段标准卡密自动拆解、6 位 2FA 动态验证码本地实时计算、Cockpit Tools 免密切号登录流程，以及高频登录与地区报错 1 分钟自助排障手册。
+        由 <strong>见舟</strong> 免费整理分享。从 <strong>卡密一键拆解</strong>、<strong>TUN 虚拟网卡设置</strong>、<strong>Cockpit Tools 免密切号</strong>，到 <strong>网页 2FA 防填错</strong>、<strong>手机扫码过谷歌 18+ 年龄验证</strong> 与 <strong>地区改区填表</strong>，全程配界面仿真图解（图示账号均为虚拟示例，安全清晰）。
       </p>
-      <div class="hero-meta-bar">
-        <span class="meta-chip">✦ 全部计算在本地浏览器完成</span>
-        <span class="meta-chip">✦ 适配 Windows / macOS</span>
-        <span class="meta-chip">✦ 纯免费教程 · 非客服通道</span>
+
+      <!-- 快速操作路线图 -->
+      <div class="roadmap-strip">
+        <a class="roadmap-node" href="#parser">
+          <span class="roadmap-step">STEP 1</span>
+          <span class="roadmap-label">拆解卡密 / 算 2FA</span>
+        </a>
+        <a class="roadmap-node" href="#network">
+          <span class="roadmap-step">STEP 2</span>
+          <span class="roadmap-label">开 TUN + 全局节点</span>
+        </a>
+        <a class="roadmap-node" href="#method-rt">
+          <span class="roadmap-step">STEP 3</span>
+          <span class="roadmap-label">导入 RT 免密直登</span>
+        </a>
+        <a class="roadmap-node" href="#age-verify">
+          <span class="roadmap-step">STEP 4</span>
+          <span class="roadmap-label">扫码过 18+ 变 PRO</span>
+        </a>
+        <a class="roadmap-node" href="#troubleshoot">
+          <span class="roadmap-step">STEP 5</span>
+          <span class="roadmap-label">改区填表与自查</span>
+        </a>
       </div>
     </header>
 
@@ -1024,12 +1113,12 @@
 
       <div class="anatomy-box">
         <div class="anatomy-caption">
-          标准账号卡密由 <strong>----</strong> 分隔为 4 段（在下方粘贴整行卡密后会自动拆解并实时计算 2FA 验证码）：
+          标准账号卡密由 <strong>----</strong> 分隔为 4 段（把整行粘贴到下方输入框，会自动拆成独立卡片并算出 6 位动态码）：
         </div>
         <div class="anatomy-track">
           <div class="seg seg-teal">
             <span class="seg-k">① 登录账号</span>
-            <span class="seg-v">xxxx@gmail.com</span>
+            <span class="seg-v">demo@gmail.com</span>
           </div>
           <span class="seg-sep">----</span>
           <div class="seg seg-teal">
@@ -1038,18 +1127,18 @@
           </div>
           <span class="seg-sep">----</span>
           <div class="seg seg-jade">
-            <span class="seg-k">③ 2FA密钥（算 6 位动态码用）</span>
+            <span class="seg-k">③ 2FA密钥（算 6 位动态码）</span>
             <span class="seg-v">JBSWY3DPEHPK...</span>
           </div>
           <span class="seg-sep">----</span>
           <div class="seg seg-plum">
-            <span class="seg-k">④ RT令牌（反重力免密直登）</span>
+            <span class="seg-k">④ RT令牌（客户端免密直登）</span>
             <span class="seg-v">1//0gXXXXXXX...</span>
           </div>
         </div>
       </div>
 
-      <textarea id="rawInput" placeholder="请把整行卡密直接粘贴到这里（格式：账号----密码----2FA密钥----RT令牌，也支持单独粘贴 2FA 密钥或 RT 令牌）..."></textarea>
+      <textarea id="rawInput" placeholder="请把整行卡密直接粘贴到这里（格式：账号----密码----2FA密钥----RT令牌，也支持含辅助邮箱的 5 段格式或单独粘贴 2FA 密钥）..."></textarea>
       <div class="action-bar">
         <div class="btn-group">
           <button type="button" class="btn-primary" onclick="parseCard()">
@@ -1060,7 +1149,7 @@
           </button>
           <button type="button" class="btn-ghost" onclick="clearAll()">清空输入</button>
         </div>
-        <span style="font-size:12px;color:var(--ink-3);">粘贴包含 ---- 的整行内容将自动触发拆解</span>
+        <span style="font-size:12px;color:var(--ink-3);">所有运算在您本地浏览器完成，不经任何服务器</span>
       </div>
 
       <div id="errorBox" class="error-banner" role="alert"></div>
@@ -1069,7 +1158,7 @@
         <div class="res-item span-2 rt-featured" id="boxRt">
           <div class="res-meta">
             <div class="res-label" style="color:var(--plum);font-weight:700;">
-              ④ RT 免密直登令牌（反重力客户端首选 · 粘贴到 Cockpit Tools Clean 第二个【Token / JSON（刷新令牌）】选项卡）
+              ④ RT 免密直登令牌（反重力客户端首选 · 粘贴到 Cockpit Tools 第二个【Token / JSON】选项卡）
             </div>
             <div class="res-val" id="valRt" style="font-size:12.5px;color:#3d2457;"></div>
           </div>
@@ -1123,20 +1212,108 @@
       </div>
     </section>
 
-    <!-- 章节二：方式一 RT 免密直登 -->
-    <section class="panel" id="method-rt">
+    <!-- 章节二：前置必看 —— TUN 虚拟网卡与全局代理设置图解 -->
+    <section class="panel" id="network">
       <div class="panel-head">
         <h2 class="panel-title">
           <span class="chapter-no">贰</span>
+          <span>前置准备：代理软件开启「TUN 模式 + 全局」保姆级图解</span>
+        </h2>
+        <span class="channel-badge badge-cinnabar">90% 导入超时失败都是漏了这一步</span>
+      </div>
+
+      <p style="margin:0 0 12px;font-size:13.8px;color:var(--ink-2);">
+        <strong>为什么浏览器能上 Google，桌面切号工具却报超时？</strong> 因为普通「系统代理」只接管浏览器流量，<strong>Cockpit Tools 和 Antigravity 桌面客户端默认不走浏览器代理</strong>，必须打开代理软件里的 <strong>TUN 模式（虚拟网卡）</strong> 才能接管整机桌面软件流量！
+      </p>
+
+      <div class="visual-stage">
+        <div class="stage-title">
+          <span class="step-pill jade">界面对照图</span>
+          <span>Clash Verge / FlClash / Clash Nyanpasu / v2rayN 通用设置（认准这 3 处！）</span>
+        </div>
+
+        <div class="ui-window">
+          <div class="ui-titlebar">
+            <span class="ui-dots"><i></i><i></i><i></i></span>
+            <span>代理软件设置面板示意（通用逻辑）</span>
+            <span style="color:var(--jade);">● 已连接</span>
+          </div>
+          <div class="ui-body">
+            <div class="proxy-sim-grid">
+              <div>
+                <div class="proxy-row highlight-good">
+                  <div>
+                    <strong>① 代理模式（必选全局）</strong>
+                    <div style="font-size:11.5px;color:var(--ink-3);">避免规则漏放 Google / Antigravity 域名</div>
+                  </div>
+                  <div class="mode-pills">
+                    <span class="mode-pill">规则</span>
+                    <span class="mode-pill on">✓ 全局</span>
+                    <span class="mode-pill">直连</span>
+                  </div>
+                </div>
+
+                <div class="proxy-row highlight-good">
+                  <div>
+                    <strong>② TUN 模式 / 虚拟网卡（必开！）</strong>
+                    <div style="font-size:11.5px;color:var(--ink-3);">Windows 需右键「以管理员身份运行」软件后才可点亮</div>
+                  </div>
+                  <div class="toggle-switch">
+                    <span>已开启</span>
+                    <span class="toggle-track"></span>
+                  </div>
+                </div>
+
+                <div class="proxy-row">
+                  <div>
+                    <strong>系统代理（System Proxy）</strong>
+                    <div style="font-size:11.5px;color:var(--ink-3);">配合 TUN 保持开启即可，用于浏览器网页登录</div>
+                  </div>
+                  <span style="font-size:11.5px;color:var(--teal);font-weight:700;">保持开启</span>
+                </div>
+              </div>
+
+              <div style="background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <strong style="font-size:13px;color:var(--ink);">③ 节点地区选择（严防地区限制）</strong>
+                  <p style="margin:5px 0 8px;font-size:12px;color:var(--ink-2);">
+                    选好<strong>全局（Global）</strong>后，记得点进「Global」分组选中下面推荐地区之一：
+                  </p>
+                  <div class="node-list">
+                    <span class="node-chip ok">✓ 美国 US（最推荐）</span>
+                    <span class="node-chip ok">✓ 日本 JP</span>
+                    <span class="node-chip ok">✓ 新加坡 SG</span>
+                    <span class="node-chip ban">✕ 香港 HK（禁用）</span>
+                    <span class="node-chip ban">✕ 俄罗斯 RU（禁用）</span>
+                  </div>
+                </div>
+                <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line-strong);font-size:11.8px;color:var(--ink-3);">
+                  💡 <strong>Mac 提示</strong>：点开 TUN 时弹窗提示输入密码，请输入你的 Mac 开机锁屏密码授权安装虚拟网卡服务。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-callout">
+          <strong>✅ 10 秒自测 TUN 是否真的生效：</strong> 打开 Windows「命令提示符 (CMD)」或 Mac「终端」，输入 <span class="code-tag">curl -I https://www.google.com</span> 回车，只要几秒内返回 <span class="code-tag">HTTP/2 200</span> 就说明桌面底层网络已彻底打通！
+        </div>
+      </div>
+    </section>
+
+    <!-- 章节三：方式一 RT 免密直登（4步连环图解） -->
+    <section class="panel" id="method-rt">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">叁</span>
           <span>方式一（反重力首选）：使用 RT 令牌免密直登客户端</span>
         </h2>
         <span class="channel-badge badge-plum">免输账密 · 零网页风控 · 不卡网页授权转圈</span>
       </div>
 
-      <ol class="step-ol">
-        <li><strong>开启 TUN + 全局模式（必开）</strong>：在代理软件中选择干净的 <strong>美国 / 日本 / 新加坡</strong> 线路（严禁用香港 / 俄罗斯），并开启 <strong>「TUN 模式（虚拟网卡）」+「全局模式」</strong>（桌面软件不走浏览器代理，不开 TUN 导入 RT 必报超时失败）。</li>
-        <li><strong>下载并打开纯净无推广切号工具 Cockpit Tools Clean（Windows 便携版 / Mac 桌面版）</strong>：</li>
-      </ol>
+      <p style="margin:0 0 10px;font-size:13.8px;color:var(--ink-2);">
+        先根据你的电脑系统下载纯净无推广切号工具 <strong>Cockpit Tools Clean</strong>（绿色安全，无需在浏览器登录 Google 即可把账号凭证写入反重力官方客户端）：
+      </p>
 
       <div class="dl-grid">
         <div class="dl-card">
@@ -1172,23 +1349,61 @@
       </div>
 
       <div class="mac-fix-bar">
-        <span><strong>Mac 提示「已损坏，无法打开」？</strong>拖进「应用程序」后打开 Mac「终端 (Terminal)」粘贴此命令回车即解： <span class="code-tag">sudo xattr -rd com.apple.quarantine "/Applications/Cockpit Tools.app"</span></span>
+        <span><strong>Mac 提示「已损坏，无法打开」？</strong>拖进「应用程序」后打开 Mac「终端 (Terminal)」粘贴此命令回车并输开机密码即解： <span class="code-tag">sudo xattr -rd com.apple.quarantine "/Applications/Cockpit Tools.app"</span></span>
         <button type="button" class="btn-copy" style="padding:4px 10px;font-size:12px;" onclick="copyRawText('sudo xattr -rd com.apple.quarantine &quot;/Applications/Cockpit Tools.app&quot; &quot;/Applications/Cockpit Tools Clean.app&quot; 2&gt;/dev/null', '已复制 Mac 终端修复命令')">复制修复命令</button>
       </div>
 
-      <div class="mockup-wrap">
-        <div class="mockup-caption">
-          3. 打开 Cockpit Tools 进入「Antigravity 账号管理」，点右上角「+ 添加账号」，在弹窗顶部必须切换到中间第二个【Token / JSON（刷新令牌）】选项卡（防填错示意）：
+      <!-- 4 步保姆级操作界面图解 -->
+      <div class="visual-stage">
+        <div class="stage-title">
+          <span class="step-pill plum">保姆级 4 步图解</span>
+          <span>从解压打开到一键切入反重力官方客户端（照图点即可）</span>
         </div>
-        <div class="tab-sim">
-          <div class="tab-sim-item wrong">✕ 第 1 个：OAuth 授权<br /><span style="font-size:11px;">（切勿点网页授权或填错框）</span></div>
-          <div class="tab-sim-item correct">✓ 第 2 个：Token / JSON (刷新令牌)<br /><span style="font-size:11px;">（点这里！粘贴 1// 开头 RT 令牌点「开始导入」）</span></div>
-          <div class="tab-sim-item wrong">✕ 第 3 个：导入 / 本地导入<br /><span style="font-size:11px;">（无需使用）</span></div>
-        </div>
-      </div>
 
-      <div style="font-size:13.8px;color:var(--ink-2);margin-bottom:13px;">
-        4. 导入后列表显示 <span class="code-tag" style="color:var(--jade);border-color:var(--jade-border);background:var(--jade-tint);font-weight:700;">PRO</span> 即代表会员正常，点击该号右侧的 <strong>「⇄ 切换登录（切换并启动）」</strong> 即可将 RT 凭证一键切入反重力官方客户端使用！
+        <div class="flow-steps-grid">
+          <div class="flow-card">
+            <div class="flow-card-head"><span class="step-pill">第 1 步</span> 解压并打开（勿在压缩包内直接双击）</div>
+            <div class="mini-ui">
+              <strong>Windows</strong>：右键 zip 压缩包 → <strong>全部解压缩</strong> 到纯英文路径（如 <span class="code-tag">D:\CockpitTools\</span>），再双击里面的 <span class="code-tag">Cockpit Tools.exe</span>。<br />
+              <strong>Mac</strong>：双击 dmg，把图标拖进 <strong>Applications（应用程序）</strong> 后打开。
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-head"><span class="step-pill">第 2 步</span> 进入账号管理，点击「+ 添加账号」</div>
+            <div class="mini-ui" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div>
+                左侧菜单点击：<br />
+                <strong style="color:var(--teal);">▸ Antigravity 账号管理</strong>
+              </div>
+              <span class="ui-btn-mock">👆 点右上角：+ 添加账号</span>
+            </div>
+          </div>
+
+          <div class="flow-card" style="grid-column: 1 / -1;">
+            <div class="flow-card-head"><span class="step-pill plum">第 3 步（最关键）</span> 弹窗顶部切换到中间第 2 个选项卡，粘贴 1// 开头的 RT 令牌</div>
+            <div class="tab-sim">
+              <div class="tab-sim-item wrong">✕ 第 1 个：OAuth 授权<br /><span style="font-size:11px;">（不要点网页授权，容易转圈卡死）</span></div>
+              <div class="tab-sim-item correct">✓ 第 2 个：Token / JSON (刷新令牌)<br /><span style="font-size:11px;">👆 必选这里！粘贴 1//0g... 令牌 → 点「开始导入」</span></div>
+              <div class="tab-sim-item wrong">✕ 第 3 个：导入 / 本地导入<br /><span style="font-size:11px;">（无需使用）</span></div>
+            </div>
+          </div>
+
+          <div class="flow-card" style="grid-column: 1 / -1;">
+            <div class="flow-card-head"><span class="step-pill jade">第 4 步</span> 核对 PRO 标签并点击「⇄ 切换登录」</div>
+            <div class="mini-ui" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fff;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-family:var(--mono);font-weight:700;color:var(--ink);">example_demo@gmail.com</span>
+                <span class="ui-badge-pro">PRO</span>
+                <span style="font-size:11.5px;color:var(--ink-3);">（若显示 FREE，直接跳下方「第 伍 节」1 分钟过人脸立变 PRO）</span>
+              </div>
+              <span class="ui-btn-mock jade">👆 点这里：⇄ 切换登录（切换并启动）</span>
+            </div>
+            <div style="font-size:12.2px;color:var(--ink-2);">
+              提示切换成功后，<strong>直接关闭 Cockpit Tools 切号器</strong>，在 Antigravity 官方客户端原生使用即可。
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="warn-callout">
@@ -1196,18 +1411,22 @@
       </div>
     </section>
 
-    <!-- 章节三：方式二 网页登录与 2FA 防填错 -->
+    <!-- 章节四：方式二 网页登录与 2FA 防填错 -->
     <section class="panel" id="method-web">
       <div class="panel-head">
         <h2 class="panel-title">
-          <span class="chapter-no">叁</span>
-          <span>方式二：网页登录 &amp; 2FA 验证码防填错指南（必看）</span>
+          <span class="chapter-no">肆</span>
+          <span>方式二：网页登录 &amp; 2FA 验证码防填错保姆级图解</span>
         </h2>
-        <span class="channel-badge badge-teal">用于网页过人脸验证 / 提交改区 / 网页版 Gemini</span>
+        <span class="channel-badge badge-teal">用于过人脸年龄验证 / 提交改区 / 网页版 Gemini</span>
+      </div>
+
+      <div class="tip-callout" style="margin-top:0;margin-bottom:13px;">
+        <strong>💡 小白防串号技巧：</strong> 请优先打开 Chrome / Edge 的 <strong>无痕模式（快捷键 Ctrl + Shift + N / Mac: ⌘ + Shift + N）</strong> 登录账号，避免与浏览器里已登录的个人 Google 账号互相干扰！
       </div>
 
       <div style="font-size:13.8px;color:var(--ink-2);">
-        在浏览器输入 <strong>① 登录邮箱</strong> 和 <strong>② 登录密码</strong> 后，Google 会弹出两步验证。<strong>很多人因为没看清当前页面是什么验证方式，把 6 位 2FA 动态码填进了邮箱验证码框里导致一直报错！</strong>请严格对照下方图示：
+        在无痕窗口输入 <strong>① 登录邮箱</strong> 和 <strong>② 登录密码</strong> 后，Google 会弹出两步验证。<strong>很多人因为没看清当前页面是什么验证方式，把 6 位 2FA 动态码填进了邮箱验证码框里导致一直报错！</strong>请严格对照下方图示：
       </div>
 
       <div class="compare-grid">
@@ -1225,7 +1444,7 @@
           <div class="google-mock">
             <div class="google-opt opt-bad">
               ✕ Get a verification code at ***@***<br />
-              <small style="color:var(--cinnabar);">（这是往邮箱发验证码，填 2FA 码必报错！请点左下角 Try another way 切换）</small>
+              <small style="color:var(--cinnabar);">（这是往邮箱发验证码，填 2FA 码必报错！请点左下角 <strong>Try another way / 试试其他方式</strong> 切换）</small>
             </div>
             <div class="google-opt opt-bad">
               ✕ Confirm your recovery email<br />
@@ -1233,7 +1452,7 @@
             </div>
             <div class="google-opt opt-bad">
               ✕ 直接把 32 位英文密钥当验证码填<br />
-              <small style="color:var(--cinnabar);">（ekbhlu5c... 是密钥种子，必须粘到本页顶部算出 6 位纯数字再填！）</small>
+              <small style="color:var(--cinnabar);">（JBSWY3DP... 是密钥种子，必须粘到本页顶部算出 6 位纯数字再填！）</small>
             </div>
           </div>
         </div>
@@ -1247,7 +1466,7 @@
             <span>正确操作：认准 Google Authenticator 身份验证器</span>
           </div>
           <div style="font-size:12.5px;color:#14533e;">
-            输完密码后若不是身份验证器页面，请先点左下角 <strong>「试试其他方式 / Try another way」</strong>，点选：
+            输完密码后若默认不是身份验证器页面，先点左下角 <strong>「试试其他方式 / Try another way」</strong>，点选：
           </div>
           <div class="google-mock">
             <div class="google-opt opt-good">
@@ -1255,7 +1474,7 @@
               <small style="color:var(--jade);font-weight:500;">（中文显示：从 Google 身份验证器应用获取验证码）</small>
             </div>
             <div style="padding:9px 10px 3px;font-size:12.6px;color:var(--ink-2);">
-              👉 只有进入带有 <strong>Google Authenticator（身份验证器）</strong> 字样的 6 位输入框时，填入本页顶部生成的 <strong>6 位动态码</strong> 即可 100% 秒过！
+              👉 只有进入带有 <strong>Google Authenticator（身份验证器）</strong> 字样的 6 位输入框时，填入本页顶部绿色框实时算出的 <strong>6 位数字动态码</strong>（注意剩 5 秒以下请等下一组新码），即可 100% 秒过！
             </div>
           </div>
         </div>
@@ -1267,10 +1486,10 @@
             <path d="M5 12h14"></path>
             <path d="m12 5 7 7-7 7"></path>
           </svg>
-          <span>补充步骤：输入 2FA 后若弹出「确保您始终都能登录 / 添加辅助电话号码」→ 无需接码，直接点「取消 / 跳过」</span>
+          <span>后续弹窗：输入 2FA 后若弹出「确保您始终都能登录 / 添加辅助电话号码」→ 无需接码，直接点「取消 / 跳过」</span>
         </div>
         <div class="skip-phone-desc">
-          输完 6 位 2FA 动态码后，Google 经常会顺带弹出引导页让您「添加辅助电话号码」或「添加辅助邮箱」。<strong>千万不要去接码或填自己的手机号！</strong>直接点击右下角的 <strong>「取消」（或「跳过 / Not now / Skip」）</strong> 即可直接完成登录进入账号：
+          输完 6 位 2FA 动态码后，Google 经常会顺带弹出引导页让您「添加辅助电话号码」或「添加辅助邮箱」。<strong>千万不要去接码或填自己的手机号！</strong>直接点击右下角的 <strong>「取消」（或「跳过 / Not now / Skip」）</strong> 即可直接进入账号：
         </div>
         <div class="g-skip-mock">
           <div class="g-skip-left">
@@ -1292,78 +1511,227 @@
       </div>
     </section>
 
-    <!-- 章节四：四大常见情况排障 -->
+    <!-- 章节五：深度专章 —— Google 18+ 扫码年龄验证保姆级图文全流程 -->
+    <section class="panel" id="age-verify">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">伍</span>
+          <span>深度图解：导入显示 FREE？手机扫码过 Google 18+ 年龄验证全流程</span>
+        </h2>
+        <span class="channel-badge badge-plum">1 分钟自拍秒过 · 含「扫码没用」终极避坑</span>
+      </div>
+
+      <p style="margin:0 0 12px;font-size:13.8px;color:var(--ink-2);">
+        如果导入 RT 后显示 <strong>FREE</strong> 或客户端提示 <strong>Verify your age（需要验证年龄）</strong>，<strong>并不是账号没有会员</strong>，而是 Google 要求先通过满 18 岁年龄估算验证。因为多数台式电脑没有摄像头，核心流程是<strong>「电脑出二维码 → 手机扫码自拍 → 回工具刷新变 PRO」</strong>：
+      </p>
+
+      <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a class="btn-a btn-plum" href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2m5-3s1.5 2 4 2s4-2 4-2M9 9h.01M15 9h.01"></path>
+          </svg>
+          <span>直达谷歌年龄验证页 (myaccount.google.com/age-verification)</span>
+        </a>
+        <span style="font-size:12px;color:var(--ink-3);">提示：请先按「第肆节」在浏览器无痕窗口登录好待验证账号，再点此按钮</span>
+      </div>
+
+      <!-- 4 步扫码自拍可视化图解 -->
+      <div class="visual-stage">
+        <div class="stage-title">
+          <span class="step-pill plum">图文 4 步走</span>
+          <span>电脑出码 → 手机代理扫码 → 活体自拍 → 刷新变 PRO（图示均为安全仿真示意）</span>
+        </div>
+
+        <div class="age-flow-grid">
+          <div class="age-step-card">
+            <div class="age-step-top"><span>STEP 1 · 电脑端</span><span>挂美国节点</span></div>
+            <div class="age-step-title">进入验证页，点选「自拍验证」</div>
+            <div class="age-mock-canvas">
+              <div style="width:100%;text-align:left;background:var(--jade-tint);border:1.5px solid var(--jade);border-radius:6px;padding:6px 8px;color:var(--jade);font-weight:700;">
+                ✓ Use a selfie / Take a selfie<br />
+                <span style="font-size:10.5px;font-weight:500;">（使用自拍验证 · 最快 1 分钟）</span>
+              </div>
+              <div style="width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink-3);font-size:10.5px;">
+                ✕ Use a credit card（无需绑卡）<br />
+                ✕ Use your ID（无需传证件）
+              </div>
+            </div>
+            <div class="age-step-desc">
+              若页面里<strong>没看到 Selfie 选项</strong>，说明当前节点不支持，切到干净的<strong>美国节点</strong>刷新即可出现。
+            </div>
+          </div>
+
+          <div class="age-step-card">
+            <div class="age-step-top"><span>STEP 2 · 跨设备扫码</span><span>关键避坑！</span></div>
+            <div class="age-step-title">电脑出二维码，手机挂代理用自带相机扫</div>
+            <div class="age-mock-canvas">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="56" height="56" rx="8" fill="#fff" stroke="#cfc4b0" stroke-width="2"/>
+                <rect x="11" y="11" width="16" height="16" rx="2" stroke="#1d4e56" stroke-width="3"/>
+                <rect x="16" y="16" width="6" height="6" fill="#1d4e56"/>
+                <rect x="37" y="11" width="16" height="16" rx="2" stroke="#1d4e56" stroke-width="3"/>
+                <rect x="42" y="16" width="6" height="6" fill="#1d4e56"/>
+                <rect x="11" y="37" width="16" height="16" rx="2" stroke="#1d4e56" stroke-width="3"/>
+                <rect x="16" y="42" width="6" height="6" fill="#1d4e56"/>
+                <rect x="37" y="37" width="6" height="6" fill="#5b3e7a"/>
+                <rect x="47" y="37" width="6" height="6" fill="#5b3e7a"/>
+                <rect x="42" y="47" width="11" height="6" fill="#1d4e56"/>
+              </svg>
+              <div style="font-size:11px;font-weight:700;color:var(--cinnabar);">✕ 严禁用微信扫一扫！</div>
+              <div style="font-size:10.5px;color:var(--jade);font-weight:600;">✓ 手机开代理 + 自带相机/Chrome 扫</div>
+            </div>
+            <div class="age-step-desc">
+              手机也必须先开代理，并用<strong>手机自带相机或 Chrome/Safari 扫码</strong>；若仍提示登录，用手机<strong>无痕模式</strong>登该号直开链接更稳。
+            </div>
+          </div>
+
+          <div class="age-step-card">
+            <div class="age-step-top"><span>STEP 3 · 手机自拍</span><span>光线充足</span></div>
+            <div class="age-step-title">授权相机权限，对准成年人正脸估算</div>
+            <div class="age-mock-canvas">
+              <div style="width:66px;height:66px;border-radius:50%;border:2.5px dashed var(--jade);background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6b52" stroke-width="2">
+                  <circle cx="12" cy="9" r="4"></circle>
+                  <path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path>
+                </svg>
+              </div>
+              <div style="font-size:11px;color:var(--jade);font-weight:700;">亮光正脸 · 摘口罩/反光镜</div>
+            </div>
+            <div class="age-step-desc">
+              仅用于 AI 估算是否满 18 岁，不留存底片。拍完等待几秒看到 <strong>Verified / 年龄已验证</strong> 提示即过关。
+            </div>
+          </div>
+
+          <div class="age-step-card">
+            <div class="age-step-top"><span>STEP 4 · 回到电脑</span><span>必须刷新！</span></div>
+            <div class="age-step-title">回 Cockpit Tools 刷新并重切，立变 PRO</div>
+            <div class="age-mock-canvas">
+              <div style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;">
+                <span style="padding:2px 6px;border-radius:4px;background:#e5e7eb;color:#6b7280;text-decoration:line-through;">FREE</span>
+                <span>→</span>
+                <span class="ui-badge-pro">PRO</span>
+              </div>
+              <span class="ui-btn-mock teal" style="margin-top:4px;">↻ 点刷新 + 重切登录</span>
+            </div>
+            <div class="age-step-desc">
+              网页通过后本地仍有缓存，必须回工具点<strong>刷新</strong>，并重新点一次<strong>⇄ 切换登录</strong>重启客户端即可生效！
+            </div>
+          </div>
+        </div>
+
+        <!-- 为什么生成了码/扫完了却没用？深度排查 -->
+        <div style="margin-top:14px;">
+          <div style="font-size:13.2px;font-weight:800;color:var(--cinnabar);margin-bottom:6px;">
+            🔍 为什么很多人「电脑生成了二维码 / 手机扫完却没用（白屏、报错、或回来仍是 FREE）」？
+          </div>
+          <div class="pitfall-grid">
+            <div class="pitfall-item">
+              <strong>坑 1：拿微信扫一扫，或手机忘了开代理</strong>
+              微信内置浏览器会屏蔽 Google 域名和摄像头权限；手机没开代理会直接白屏/提交超时。<br />
+              <span class="pitfall-fix">→ 解法：手机开美/日/新代理，用系统自带相机或 Safari/Chrome 扫码。</span>
+            </div>
+            <div class="pitfall-item">
+              <strong>坑 2：手机浏览器默认登了你自己的私人 Gmail（串号）</strong>
+              扫码跳到手机 Chrome 后，自动用了你原本登录的个人号，导致报错或验错账号。<br />
+              <span class="pitfall-fix">→ 解法：直接用手机无痕浏览器登录待验账号，直接访问 age-verification 自拍，省去扫码！</span>
+            </div>
+            <div class="pitfall-item">
+              <strong>坑 3：光线昏暗、逆光或长相显年轻导致估算未过</strong>
+              暗光模糊、戴反光眼镜/刘海遮脸容易被估算为未成年而失败。<br />
+              <span class="pitfall-fix">→ 解法：走到明亮灯光下露全脸重拍，或请成年家人正脸协助扫一下即过。</span>
+            </div>
+            <div class="pitfall-item">
+              <strong>坑 4：已经验证通过，但客户端还在读取旧缓存</strong>
+              网页已显示 Verified，但 Cockpit Tools 和 Antigravity 还没拉取新凭证。<br />
+              <span class="pitfall-fix">→ 解法：回 Cockpit Tools 点「刷新」，再点一次「⇄ 切换登录」并彻底重启客户端。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章节六：自助排障 & 改区填表保姆级图解 -->
     <section class="panel" id="troubleshoot">
       <div class="panel-head">
         <h2 class="panel-title">
-          <span class="chapter-no">肆</span>
-          <span>四大常见情况 1 分钟自助排障（99% 并非账号故障）</span>
+          <span class="chapter-no">陆</span>
+          <span>地区改区填表图解 &amp; 高频报错 1 分钟自助排障</span>
         </h2>
-        <span class="channel-badge badge-ochre">先对照自查 · 快速定位</span>
+        <span class="channel-badge badge-ochre">99% 并非账号故障 · 对照自查秒解</span>
       </div>
 
       <div class="trouble-grid">
-        <div class="trouble-card t-cinnabar">
+        <!-- 卡片 1：地区不支持 + 填表仿真图 -->
+        <div class="trouble-card t-ochre span-2">
           <div>
-            <div class="t-title">① 点击添加账号提示「导入 RT 失败 / 请求超时 / Network Error」？</div>
+            <div class="t-title">① 提示地区不支持（not currently available in your location）？保姆级改区填表图解</div>
             <p class="t-desc">
-              <strong>100% 是您本地网络节点没接管软件流量（不是 RT 坏了）！</strong>
-              桌面软件不走浏览器插件代理。请打开您的代理软件（Clash / v2rayN / Flclash），开启 <strong>「TUN 模式（虚拟网卡）」+「全局模式」</strong>，切换为 <strong>美国 / 日本 / 新加坡</strong> 节点后重导即可秒过。
+              提示地区不可用并非账号问题，而是 Google 账号归属地区未同步到美国。请在浏览器挂<strong>美国节点</strong>登录该号后，点击下方按钮打开谷歌官方改区申请表，照下图逐项填写提交即可（通常几小时 ~ 1 天内自动生效）：
             </p>
-          </div>
-        </div>
 
-        <div class="trouble-card t-plum">
-          <div>
-            <div class="t-title">② 导入后显示 FREE 或提示 Verify your age（需验证年龄）？</div>
-            <p class="t-desc">
-              <strong>不是没会员，而是该账号尚未过谷歌人脸（满 18 岁年龄验证）！</strong>
-              按上方「方式二」在浏览器登录该号后，点下方按钮进入谷歌官网，选择 <strong>Take a selfie（自拍扫脸）</strong> 扫一下成年人正脸（1 分钟即过），回工具点 <strong>刷新</strong> 立变 <strong>PRO</strong>！
-            </p>
+            <div class="form-mock">
+              <div style="font-size:12px;font-weight:700;color:var(--ochre);margin-bottom:6px;">Google Country Association Form（官方改区表填写对照）</div>
+              <div class="form-row-sim">
+                <div class="form-label-sim">① 确认右上角头像</div>
+                <div class="form-input-sim">确认已切换为需要改区的账号（建议在无痕窗口操作，避免改错自己的私人号）</div>
+              </div>
+              <div class="form-row-sim">
+                <div class="form-label-sim">② 国家/地区 (Country)</div>
+                <div class="form-input-sim">下拉选择：美国（United States）</div>
+              </div>
+              <div class="form-row-sim">
+                <div class="form-label-sim">③ 更改原因 (Reason)</div>
+                <div class="form-input-sim">选择：其他原因（Other reason）</div>
+              </div>
+              <div class="form-row-sim">
+                <div class="form-label-sim">④ 英文理由说明</div>
+                <div class="form-input-sim" style="font-family:var(--mono);font-size:11.8px;">I have relocated to this region and would like to update my Google account country association to match my current location.</div>
+              </div>
+              <div class="form-row-sim">
+                <div class="form-label-sim">⑤ 点击提交</div>
+                <div class="form-input-sim" style="background:var(--jade-tint);border-color:var(--jade-border);color:var(--jade);">点击底部 Submit（提交）→ 看到提交成功提示后等待数小时至 1 天生效</div>
+              </div>
+            </div>
           </div>
-          <div>
-            <a class="btn-a btn-plum" href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2m5-3s1.5 2 4 2s4-2 4-2M9 9h.01M15 9h.01"></path>
-              </svg>
-              <span>打开谷歌人脸年龄验证页 (age-verification)</span>
-            </a>
-          </div>
-        </div>
 
-        <div class="trouble-card t-ochre">
-          <div>
-            <div class="t-title">③ 提示地区不支持（not currently available in your location）？</div>
-            <p class="t-desc">
-              提示地区不可用并非账号问题！在浏览器登录该号并挂<strong>美国线路</strong>，点下方进入谷歌改区申请表：① 国家/地区选 <strong>美国（United States）</strong>；② 原因选 <strong>其他原因（Other reason）</strong>；③ 粘贴下方英文理由并点 <strong>提交（Submit）</strong> 即可（通常几小时~1天内生效）。
-            </p>
-          </div>
           <div class="btn-group">
-            <a class="btn-a btn-copy" href="https://policies.google.com/country-association-form" target="_blank" rel="noopener">
+            <a class="btn-a btn-primary" href="https://policies.google.com/country-association-form" target="_blank" rel="noopener">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"></path>
               </svg>
               <span>打开谷歌改区申请表</span>
             </a>
-            <button type="button" class="btn-copy" onclick="copyRawText('I have relocated to this region and would like to update my Google account country association to match my current location.', '已复制英文改区理由')">复制英文改区理由</button>
+            <button type="button" class="btn-copy" onclick="copyRawText('I have relocated to this region and would like to update my Google account country association to match my current location.', '已复制英文改区理由')">一键复制英文改区理由</button>
           </div>
         </div>
 
+        <!-- 卡片 2：导入超时 -->
+        <div class="trouble-card t-cinnabar">
+          <div>
+            <div class="t-title">② 点击添加账号提示「导入 RT 失败 / 请求超时 / Network Error」？</div>
+            <p class="t-desc">
+              <strong>100% 是本地网络节点没接管桌面软件流量（不是 RT 坏了）！</strong><br />
+              请回到上方 <a href="#network" style="color:var(--cinnabar);font-weight:700;">「第贰节：网络准备图解」</a>，确认代理软件已开启 <strong>「TUN 模式（虚拟网卡）」+「全局模式」</strong>，并将节点切换为干净的 <strong>美国 / 日本 / 新加坡</strong> 后重试即可秒过。
+            </p>
+          </div>
+        </div>
+
+        <!-- 卡片 3：防封红线与日常维护 -->
         <div class="trouble-card t-teal">
           <div>
-            <div class="t-title">④ 账号安全与防封使用注意事项</div>
+            <div class="t-title">③ 账号安全与防封使用注意事项（必读）</div>
             <ul class="t-list">
-              <li><strong style="color:var(--cinnabar);">严禁接入 sub2api / 2api 等反代软件！</strong>请使用本页 <strong>Cockpit Tools Clean</strong> 走 RT 凭证直接切入反重力官方客户端，违规反代极易触发 403 风控封号。</li>
-              <li><strong style="color:var(--cinnabar);">切勿首次登录后立即修改密码！</strong>新设备异地改密极易触发谷歌风控锁号，且<strong>一旦改密原卡密里的 RT 令牌会立即作废</strong>（建议稳定使用 3~5 天后再修改）。</li>
-              <li><strong>保持线路纯净稳定</strong>：切号完成后即可关闭切号工具，避免后台频繁轮询或跨地区乱跳节点，尽量固定使用美国 / 日本 / 新加坡单地区线路。</li>
+              <li><strong style="color:var(--cinnabar);">严禁接入 sub2api / 2api 等反代软件！</strong>请使用本页 <strong>Cockpit Tools Clean</strong> 走 RT 凭证直接切入官方客户端，反代调用极易触发 403 风控封号。</li>
+              <li><strong style="color:var(--cinnabar);">切勿首次登录后立即修改密码！</strong>新设备异地改密极易触发谷歌风控锁号，且<strong>一旦改密原卡密里的 RT 令牌会立即作废</strong>（建议稳定使用 3~5 天后再改）。</li>
+              <li><strong>保持线路纯净稳定</strong>：切号成功后可关闭切号工具，避免后台频繁轮询或跨国家乱跳节点 IP。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 章节五：关于见舟 & 咨询联系 -->
+    <!-- 章节七：关于见舟 & 咨询联系 -->
     <section class="panel contact-panel" id="contact" style="margin-bottom: 12px;">
       <div class="panel-head">
         <h2 class="panel-title">
@@ -1376,7 +1744,7 @@
 
       <div class="boundary-notice">
         <div class="boundary-text">
-          本页面由 <strong>见舟</strong> 免费整理并公开分享，仅作为安装与使用参考教程，<strong>本人并非免费客服</strong>。常规安装与报错请优先对照上方步骤与排障指南自助解决。<br />
+          本页面由 <strong>见舟</strong> 免费整理并公开分享，仅作为安装与使用参考教程，<strong>本人并非免费客服</strong>。常规安装、扫码验证与报错请优先对照上方保姆级图文步骤自助排查。<br />
           如确有 <strong>深度咨询、疑难协助或合作需求</strong>，可添加微信联系 —— <strong class="em-red">非免费客服，白嫖勿扰，添加请直接说明来意</strong>。
         </div>
         <div class="wechat-quick">
@@ -1435,7 +1803,7 @@
         <span class="seal-stamp">见舟</span>
       </div>
       <div>
-        本指南纯静态运行于本地浏览器，不收集任何账号或密钥信息 · 源码托管于
+        本指南纯静态运行于本地浏览器，所有图示均采用虚拟脱敏数据，不收集任何账号或密钥信息 ·
         <a href="https://github.com/tangchengjiao/antigravity-guide" target="_blank" rel="noopener">GitHub / antigravity-guide</a>
       </div>
     </footer>
@@ -1545,7 +1913,7 @@
               }
             });
           },
-          { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 }
+          { rootMargin: '-22% 0px -62% 0px', threshold: 0.01 }
         );
         sections.forEach(sec => observer.observe(sec));
       }
