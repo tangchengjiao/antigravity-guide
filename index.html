@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Pro &amp; Antigravity 安装与使用指南 · 见舟手记</title>
+  <meta name="description" content="见舟免费整理分享的 Gemini Pro 与 Antigravity 安装使用教程：支持四段卡密本地拆解、6 位 2FA 动态码实时计算、RT 免密直登步骤与高频报错自助排障。" />
+  <style>
+    :root {
+      /* 东方宣纸与墨韵色系 */
+      --paper: #f6f3ec;
+      --paper-deep: #ede7da;
+      --card: #fcfbf8;
+      --card-soft: #f3efe5;
+      --line: #e2dacb;
+      --line-strong: #cfc4b0;
+
+      /* 墨阶文字 */
+      --ink: #1c2429;
+      --ink-2: #3d4850;
+      --ink-3: #6c777e;
+
+      /* 东方语义色 */
+      --teal: #1d4e56;
+      --teal-hover: #153c43;
+      --teal-tint: rgba(29, 78, 86, 0.08);
+      --teal-border: rgba(29, 78, 86, 0.24);
+
+      --cinnabar: #b83b2a;
+      --cinnabar-tint: #fdf3f1;
+      --cinnabar-border: rgba(184, 59, 42, 0.28);
+
+      --jade: #1e6b52;
+      --jade-tint: #eef7f3;
+      --jade-border: rgba(30, 107, 82, 0.28);
+
+      --ochre: #9a6518;
+      --ochre-tint: #fbf6ea;
+      --ochre-border: rgba(154, 101, 24, 0.30);
+
+      --plum: #5b3e7a;
+      --plum-tint: #f6f1fa;
+      --plum-border: rgba(91, 62, 122, 0.28);
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 1px 2px rgba(28, 36, 41, 0.04), 0 8px 24px rgba(28, 36, 41, 0.045);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    ::selection { background: rgba(29, 78, 86, 0.18); color: var(--ink); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 18% -6%, rgba(29, 78, 86, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 88% 4%, rgba(184, 59, 42, 0.055), transparent 60%),
+        linear-gradient(180deg, #f8f5ef 0%, #f5f1e8 100%);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg.ico { width: 17px; height: 17px; flex-shrink: 0; vertical-align: -3px; }
+
+    /* 顶部粘性导航栏 */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .boat-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #f6f3ec;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(29, 78, 86, 0.22);
+    }
+    .nav-brand-name {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--cinnabar);
+      color: var(--cinnabar);
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: rgba(184, 59, 42, 0.05);
+      line-height: 1.45;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-link:hover {
+      background: var(--teal-tint);
+      color: var(--teal);
+    }
+    .nav-link.active {
+      background: var(--teal);
+      color: #fcfbf8;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 72px;
+    }
+
+    /* Hero 书卷卷首 */
+    .hero-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, #3a757e 55%, var(--cinnabar) 100%);
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .author-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--jade-tint);
+      border: 1px solid var(--jade-border);
+      color: var(--jade);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      max-width: 720px;
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: var(--ink-2);
+    }
+
+    /* 通用章节面板 */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 72px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 13px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .chapter-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--teal);
+      color: #fcfbf8;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .channel-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .badge-plum { background: var(--plum-tint); border: 1px solid var(--plum-border); color: var(--plum); }
+    .badge-teal { background: var(--teal-tint); border: 1px solid var(--teal-border); color: var(--teal); }
+    .badge-ochre { background: var(--ochre-tint); border: 1px solid var(--ochre-border); color: var(--ochre); }
+
+    /* 卡密格式解剖条 */
+    .anatomy-box {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    .anatomy-caption {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 9px;
+    }
+    .anatomy-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .seg {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .seg-k { font-size: 10.5px; color: var(--ink-3); font-family: var(--sans); margin-bottom: 1px; }
+    .seg-v { font-weight: 700; }
+    .seg-teal { background: var(--teal-tint); border-color: var(--teal-border); color: var(--teal); }
+    .seg-jade { background: var(--jade-tint); border-color: var(--jade-border); color: var(--jade); }
+    .seg-plum { background: var(--plum-tint); border-color: var(--plum-border); color: var(--plum); }
+    .seg-sep { color: var(--ink-3); font-weight: 700; padding: 0 2px; }
+
+    /* 输入框与按钮 */
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-family: var(--mono);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(29, 78, 86, 0.12);
+    }
+    textarea::placeholder { color: #959fa5; }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 11px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .btn-a {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--sans);
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    button:active, .btn-a:active { transform: translateY(1px); }
+
+    .btn-primary { background: var(--teal); color: #fcfbf8; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-ghost { background: var(--card-soft); color: var(--ink-2); border-color: var(--line-strong); }
+    .btn-ghost:hover { background: var(--paper-deep); color: var(--ink); }
+
+    .btn-copy {
+      background: var(--teal-tint);
+      color: var(--teal) !important;
+      border-color: var(--teal-border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .btn-copy:hover { background: var(--teal); color: #fcfbf8 !important; }
+
+    .btn-plum {
+      background: var(--plum-tint);
+      color: var(--plum) !important;
+      border-color: var(--plum-border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .btn-plum:hover { background: var(--plum); color: #fff !important; }
+
+    .btn-jade {
+      background: var(--jade-tint);
+      color: var(--jade) !important;
+      border-color: var(--jade-border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .btn-jade:hover { background: var(--jade); color: #fff !important; }
+
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--cinnabar-tint);
+      border: 1px solid var(--cinnabar-border);
+      color: var(--cinnabar);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* 拆解结果区 */
+    .result-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .result-grid.visible { display: grid; }
+    .res-item {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .res-item.span-2 { grid-column: 1 / -1; }
+    .res-item.rt-featured { background: var(--plum-tint); border-color: var(--plum-border); }
+    .res-item.totp-featured { background: var(--jade-tint); border-color: var(--jade-border); }
+    .res-meta { min-width: 0; flex: 1; }
+    .res-label { font-size: 12px; color: var(--ink-3); margin-bottom: 3px; }
+    .res-val {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .totp-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .totp-digits {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: var(--jade);
+      line-height: 1.1;
+    }
+    .totp-countdown {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--jade);
+      font-weight: 600;
+    }
+    .totp-countdown.expiring { color: var(--cinnabar); }
+
+    /* 步骤列表与下载卡片 */
+    .step-ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 13.8px;
+    }
+    .step-ol li { margin-bottom: 8px; }
+    .step-ol li:last-child { margin-bottom: 0; }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 14px 0;
+    }
+    .dl-card {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dl-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .dl-sub { font-size: 11.8px; color: var(--ink-3); margin-top: 3px; }
+    .dl-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dl-btn-main {
+      background: var(--teal);
+      color: #fcfbf8 !important;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .dl-btn-main:hover { background: var(--teal-hover); }
+    .dl-btn-sub {
+      background: var(--card);
+      color: var(--ink-2) !important;
+      border: 1px solid var(--line-strong);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.8px;
+      text-decoration: none;
+    }
+    .dl-btn-sub:hover { border-color: var(--teal); color: var(--teal) !important; }
+
+    .mac-fix-bar {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 12.8px;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .code-tag {
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal);
+      word-break: break-all;
+    }
+
+    /* 防填错三选项卡示意 */
+    .mockup-wrap {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      margin: 14px 0;
+    }
+    .mockup-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 11px;
+    }
+    .tab-sim {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .tab-sim-item {
+      padding: 10px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-3);
+    }
+    .tab-sim-item.wrong {
+      border-color: var(--cinnabar-border);
+      color: var(--cinnabar);
+      background: var(--cinnabar-tint);
+    }
+    .tab-sim-item.correct {
+      border: 2px solid var(--plum);
+      background: var(--plum-tint);
+      color: var(--plum);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(91, 62, 122, 0.12);
+    }
+
+    .warn-callout {
+      background: var(--cinnabar-tint);
+      border: 1px solid var(--cinnabar-border);
+      border-left: 4px solid var(--cinnabar);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 13px;
+      color: #6b2318;
+      line-height: 1.65;
+    }
+    .warn-callout strong { color: var(--cinnabar); }
+
+    /* 2FA 对比示范 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-top: 13px;
+    }
+    .compare-box {
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      border: 1px solid var(--line);
+    }
+    .compare-box.wrong-box { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); }
+    .compare-box.right-box { background: var(--jade-tint); border-color: var(--jade-border); }
+    .compare-head {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wrong-box .compare-head { color: var(--cinnabar); }
+    .right-box .compare-head { color: var(--jade); }
+    .google-mock {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 9px;
+      font-size: 12.5px;
+    }
+    .google-opt {
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+      border: 1px solid var(--line);
+      background: var(--card-soft);
+      line-height: 1.5;
+    }
+    .google-opt:last-child { margin-bottom: 0; }
+    .google-opt.opt-bad { border-color: var(--cinnabar-border); background: #fff9f8; color: #7f291c; }
+    .google-opt.opt-good { border: 1.5px solid var(--jade); background: var(--jade-tint); color: #124433; font-weight: 700; }
+
+    /* 跳过辅助手机号模拟弹窗 */
+    .skip-phone-box {
+      margin-top: 14px;
+      border-radius: var(--radius-sm);
+      padding: 15px 17px;
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-border);
+    }
+    .skip-phone-head {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .skip-phone-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+    .g-skip-mock {
+      background: #ffffff;
+      color: #1f1f1f;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 4px 14px rgba(28, 36, 41, 0.08);
+    }
+    .g-skip-left .g-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; display: inline-block; }
+    .g-skip-left .g-title { font-size: 16px; font-weight: 700; color: #1f1f1f; margin-bottom: 4px; }
+    .g-skip-left .g-sub { font-size: 11.5px; color: #5f6368; line-height: 1.45; }
+    .g-skip-right { display: flex; flex-direction: column; gap: 8px; }
+    .g-field-label { font-size: 11px; font-weight: 600; color: #444746; display: flex; align-items: center; gap: 5px; }
+    .g-field-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #d97706; color: #fff; font-size: 10px; font-weight: 800;
+    }
+    .g-fake-input { border: 1px solid #c4c7c5; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; color: #80868b; background: #f8fafd; }
+    .g-skip-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 4px; }
+    .g-btn-cancel {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      color: #0b57d0; background: #e8f0fe; border: 2px solid var(--jade);
+      box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.18);
+    }
+    .g-btn-save { padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #9aa0a6; background: #f1f3f4; }
+
+    /* 四大排障卡片 */
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+    .trouble-card {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+    }
+    .trouble-card.t-cinnabar { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); }
+    .trouble-card.t-plum { background: var(--plum-tint); border-color: var(--plum-border); }
+    .trouble-card.t-ochre { background: var(--ochre-tint); border-color: var(--ochre-border); }
+    .trouble-card.t-teal { background: var(--teal-tint); border-color: var(--teal-border); }
+    .t-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.45; }
+    .t-desc { font-size: 13px; color: var(--ink-2); margin: 0; }
+    .t-list { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); }
+    .t-list li { margin-bottom: 6px; }
+    .t-list li:last-child { margin-bottom: 0; }
+
+    /* 底部见舟专属名片与四渠道二维码 */
+    .contact-panel {
+      background: linear-gradient(180deg, #fcfbf8 0%, #f5f0e5 100%);
+      border: 1px solid var(--line-strong);
+      position: relative;
+    }
+    .boundary-notice {
+      background: var(--ochre-tint);
+      border: 1px solid var(--ochre-border);
+      border-left: 4px solid var(--cinnabar);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .boundary-text {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      flex: 1;
+      min-width: 240px;
+    }
+    .boundary-text strong.em-red { color: var(--cinnabar); }
+    .wechat-quick {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .qr-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal-border);
+      box-shadow: 0 8px 20px rgba(29, 78, 86, 0.08);
+    }
+    .qr-card.qr-featured {
+      border-color: var(--teal-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9f9 100%);
+    }
+    .qr-channel-tag {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .qr-img-wrap {
+      width: 142px;
+      height: 142px;
+      padding: 6px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .qr-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+    .qr-id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .qr-hint {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      line-height: 1.4;
+    }
+    .qr-mini-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      text-align: center;
+      padding: 20px 10px 8px;
+      color: var(--ink-3);
+      font-size: 12.5px;
+    }
+    .footer-sign {
+      font-family: var(--serif);
+      color: var(--ink-2);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .site-footer a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* 二维码大图灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 41, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-card {
+      background: #fcfbf8;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 20px 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .lightbox-card img {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+    }
+    .lightbox-sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin: 10px 0 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: #fcfbf8;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 1100;
+      box-shadow: 0 10px 26px rgba(29, 78, 86, 0.28);
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 780px) {
+      .qr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .result-grid, .dl-grid, .compare-grid, .trouble-grid, .tab-sim, .g-skip-mock {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner, .panel { padding: 18px 16px; }
+      .hero-title { font-size: 22px; }
+      .nav-inner { padding: 9px 12px; }
+      .nav-brand-name { font-size: 15px; }
+    }
+    @media (max-width: 440px) {
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部粘性导航栏 -->
+  <nav class="sticky-nav" aria-label="章节导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="boat-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11"></path>
+            <path d="M12 4l6 8h-6"></path>
+            <path d="M3 16h18l-2.5 3.5a2 2 0 0 1-1.6.8H7.1a2 2 0 0 1-1.6-.8L3 16z"></path>
+          </svg>
+        </span>
+        <span class="nav-brand-name">见舟手记</span>
+        <span class="seal-stamp">免费教程</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#parser">卡密拆解</a>
+        <a class="nav-link" href="#method-rt">RT 免密直登</a>
+        <a class="nav-link" href="#method-web">网页 2FA</a>
+        <a class="nav-link" href="#troubleshoot">自助排障</a>
+        <a class="nav-link" href="#contact">关于见舟</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+    <!-- 卷首导语 -->
+    <header class="hero-banner">
+      <div class="hero-kicker">
+        <div class="author-tag">
+          <span class="seal-stamp">见舟整理</span>
+          <span>公开安装与使用教程 · 免费分享给有需要的朋友</span>
+        </div>
+        <div class="trust-pill">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>纯浏览器本地计算 · 零数据上传</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Gemini Pro &amp; Antigravity 安装与使用指南</h1>
+      <p class="hero-sub">
+        一站式整理四段标准卡密自动拆解、6 位 2FA 动态验证码本地实时计算、Cockpit Tools 免密切号登录流程，以及高频登录与地区报错 1 分钟自助排障手册。
+      </p>
+      <div class="hero-meta-bar">
+        <span class="meta-chip">✦ 全部计算在本地浏览器完成</span>
+        <span class="meta-chip">✦ 适配 Windows / macOS</span>
+        <span class="meta-chip">✦ 纯免费教程 · 非客服通道</span>
+      </div>
+    </header>
+
+    <!-- 章节一：卡密拆解与 2FA 工具 -->
+    <section class="panel" id="parser">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">壹</span>
+          <span>卡密格式说明 &amp; 一键拆解工具</span>
+        </h2>
+        <span class="channel-badge badge-teal">本地离线解析 · 自动生成 6 位动态码</span>
+      </div>
+
+      <div class="anatomy-box">
+        <div class="anatomy-caption">
+          标准账号卡密由 <strong>----</strong> 分隔为 4 段（在下方粘贴整行卡密后会自动拆解并实时计算 2FA 验证码）：
+        </div>
+        <div class="anatomy-track">
+          <div class="seg seg-teal">
+            <span class="seg-k">① 登录账号</span>
+            <span class="seg-v">xxxx@gmail.com</span>
+          </div>
+          <span class="seg-sep">----</span>
+          <div class="seg seg-teal">
+            <span class="seg-k">② 登录密码</span>
+            <span class="seg-v">Pass12345</span>
+          </div>
+          <span class="seg-sep">----</span>
+          <div class="seg seg-jade">
+            <span class="seg-k">③ 2FA密钥（算 6 位动态码用）</span>
+            <span class="seg-v">JBSWY3DPEHPK...</span>
+          </div>
+          <span class="seg-sep">----</span>
+          <div class="seg seg-plum">
+            <span class="seg-k">④ RT令牌（反重力免密直登）</span>
+            <span class="seg-v">1//0gXXXXXXX...</span>
+          </div>
+        </div>
+      </div>
+
+      <textarea id="rawInput" placeholder="请把整行卡密直接粘贴到这里（格式：账号----密码----2FA密钥----RT令牌，也支持单独粘贴 2FA 密钥或 RT 令牌）..."></textarea>
+      <div class="action-bar">
+        <div class="btn-group">
+          <button type="button" class="btn-primary" onclick="parseCard()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+            </svg>
+            <span>立即拆解卡密 &amp; 生成 6 位动态码</span>
+          </button>
+          <button type="button" class="btn-ghost" onclick="clearAll()">清空输入</button>
+        </div>
+        <span style="font-size:12px;color:var(--ink-3);">粘贴包含 ---- 的整行内容将自动触发拆解</span>
+      </div>
+
+      <div id="errorBox" class="error-banner" role="alert"></div>
+
+      <div id="resultGrid" class="result-grid">
+        <div class="res-item span-2 rt-featured" id="boxRt">
+          <div class="res-meta">
+            <div class="res-label" style="color:var(--plum);font-weight:700;">
+              ④ RT 免密直登令牌（反重力客户端首选 · 粘贴到 Cockpit Tools Clean 第二个【Token / JSON（刷新令牌）】选项卡）
+            </div>
+            <div class="res-val" id="valRt" style="font-size:12.5px;color:#3d2457;"></div>
+          </div>
+          <button type="button" class="btn-plum" onclick="copyText('valRt', '已复制 RT 令牌')">复制 RT 令牌</button>
+        </div>
+
+        <div class="res-item span-2 totp-featured" id="boxTotp">
+          <div class="res-meta">
+            <div class="res-label" style="color:var(--jade);font-weight:700;">
+              ③ 6 位 2FA 动态验证码（网页登录专用 · 仅限填在「Google Authenticator / 身份验证器」选项中！）
+            </div>
+            <div class="totp-row">
+              <div class="totp-digits" id="valTotp">------</div>
+              <div class="totp-countdown" id="totpTimer">剩余 30 秒自动刷新（不足 5 秒时请等下一组）</div>
+            </div>
+          </div>
+          <button type="button" class="btn-jade" onclick="copyText('valTotp', '已复制 6 位动态验证码')">复制 6 位动态码</button>
+        </div>
+
+        <div class="res-item" id="boxEmail">
+          <div class="res-meta">
+            <div class="res-label">① Google 登录邮箱（账号）</div>
+            <div class="res-val" id="valEmail"></div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyText('valEmail', '已复制登录邮箱')">复制邮箱</button>
+        </div>
+
+        <div class="res-item" id="boxPass">
+          <div class="res-meta">
+            <div class="res-label">② Google 登录密码</div>
+            <div class="res-val" id="valPass"></div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyText('valPass', '已复制登录密码')">复制密码</button>
+        </div>
+
+        <div class="res-item" id="boxRecovery">
+          <div class="res-meta">
+            <div class="res-label">③ 辅助邮箱（仅网页提示「确认您的辅助邮箱」时填此完整邮箱）</div>
+            <div class="res-val" id="valRecovery"></div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyText('valRecovery', '已复制辅助邮箱')">复制辅助邮箱</button>
+        </div>
+
+        <div class="res-item" id="boxSecret">
+          <div class="res-meta">
+            <div class="res-label">2FA 原始密钥（切勿直接当密码或验证码填！上方已算出 6 位数字码）</div>
+            <div class="res-val" id="valSecret" style="font-size:12.5px;color:var(--ink-2);"></div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyText('valSecret', '已复制 2FA 原始密钥')">复制原始密钥</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章节二：方式一 RT 免密直登 -->
+    <section class="panel" id="method-rt">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">贰</span>
+          <span>方式一（反重力首选）：使用 RT 令牌免密直登客户端</span>
+        </h2>
+        <span class="channel-badge badge-plum">免输账密 · 零网页风控 · 不卡网页授权转圈</span>
+      </div>
+
+      <ol class="step-ol">
+        <li><strong>开启 TUN + 全局模式（必开）</strong>：在代理软件中选择干净的 <strong>美国 / 日本 / 新加坡</strong> 线路（严禁用香港 / 俄罗斯），并开启 <strong>「TUN 模式（虚拟网卡）」+「全局模式」</strong>（桌面软件不走浏览器代理，不开 TUN 导入 RT 必报超时失败）。</li>
+        <li><strong>下载并打开纯净无推广切号工具 Cockpit Tools Clean（Windows 便携版 / Mac 桌面版）</strong>：</li>
+      </ol>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-name">Windows 电脑版 (Cockpit Tools Clean)</div>
+            <div class="dl-sub">纯净绿色版：x64-portable.zip（53.5 MB · 解压即开）</div>
+          </div>
+          <div class="dl-actions">
+            <a class="dl-btn-main" href="https://gh-proxy.com/https://github.com/brienzahartzler176-sudo/cockpit-tools-clean-share/releases/download/clean-v1.4.2/Cockpit.Tools.Clean_1.4.2_x64-portable.zip" target="_blank" rel="noopener">高速直下</a>
+            <a class="dl-btn-sub" href="https://ghfast.top/https://github.com/brienzahartzler176-sudo/cockpit-tools-clean-share/releases/download/clean-v1.4.2/Cockpit.Tools.Clean_1.4.2_x64-portable.zip" target="_blank" rel="noopener">备用镜像</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="dl-name">Mac 苹果 M1/M2/M3/M4 芯片</div>
+            <div class="dl-sub">安装包：Cockpit.Tools_1.5.5_aarch64.dmg（59.6 MB）</div>
+          </div>
+          <div class="dl-actions">
+            <a class="dl-btn-main" href="https://gh-proxy.com/https://github.com/jlcodes99/cockpit-tools/releases/download/v1.5.5/Cockpit.Tools_1.5.5_aarch64.dmg" target="_blank" rel="noopener">高速直下</a>
+            <a class="dl-btn-sub" href="https://ghfast.top/https://github.com/jlcodes99/cockpit-tools/releases/download/v1.5.5/Cockpit.Tools_1.5.5_aarch64.dmg" target="_blank" rel="noopener">备用镜像</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="dl-name">Mac 老款 Intel 芯片</div>
+            <div class="dl-sub">安装包：Cockpit.Tools_1.5.5_x64.dmg（64.7 MB）</div>
+          </div>
+          <div class="dl-actions">
+            <a class="dl-btn-main" href="https://gh-proxy.com/https://github.com/jlcodes99/cockpit-tools/releases/download/v1.5.5/Cockpit.Tools_1.5.5_x64.dmg" target="_blank" rel="noopener">高速直下</a>
+            <a class="dl-btn-sub" href="https://ghfast.top/https://github.com/jlcodes99/cockpit-tools/releases/download/v1.5.5/Cockpit.Tools_1.5.5_x64.dmg" target="_blank" rel="noopener">备用镜像</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mac-fix-bar">
+        <span><strong>Mac 提示「已损坏，无法打开」？</strong>拖进「应用程序」后打开 Mac「终端 (Terminal)」粘贴此命令回车即解： <span class="code-tag">sudo xattr -rd com.apple.quarantine "/Applications/Cockpit Tools.app"</span></span>
+        <button type="button" class="btn-copy" style="padding:4px 10px;font-size:12px;" onclick="copyRawText('sudo xattr -rd com.apple.quarantine &quot;/Applications/Cockpit Tools.app&quot; &quot;/Applications/Cockpit Tools Clean.app&quot; 2&gt;/dev/null', '已复制 Mac 终端修复命令')">复制修复命令</button>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="mockup-caption">
+          3. 打开 Cockpit Tools 进入「Antigravity 账号管理」，点右上角「+ 添加账号」，在弹窗顶部必须切换到中间第二个【Token / JSON（刷新令牌）】选项卡（防填错示意）：
+        </div>
+        <div class="tab-sim">
+          <div class="tab-sim-item wrong">✕ 第 1 个：OAuth 授权<br /><span style="font-size:11px;">（切勿点网页授权或填错框）</span></div>
+          <div class="tab-sim-item correct">✓ 第 2 个：Token / JSON (刷新令牌)<br /><span style="font-size:11px;">（点这里！粘贴 1// 开头 RT 令牌点「开始导入」）</span></div>
+          <div class="tab-sim-item wrong">✕ 第 3 个：导入 / 本地导入<br /><span style="font-size:11px;">（无需使用）</span></div>
+        </div>
+      </div>
+
+      <div style="font-size:13.8px;color:var(--ink-2);margin-bottom:13px;">
+        4. 导入后列表显示 <span class="code-tag" style="color:var(--jade);border-color:var(--jade-border);background:var(--jade-tint);font-weight:700;">PRO</span> 即代表会员正常，点击该号右侧的 <strong>「⇄ 切换登录（切换并启动）」</strong> 即可将 RT 凭证一键切入反重力官方客户端使用！
+      </div>
+
+      <div class="warn-callout">
+        <strong>⚠️ 防封铁律（必看）</strong>：账号<strong>仅限通过 Cockpit Tools 切入 Antigravity 官方客户端原生使用</strong>（切号成功后即可关闭切号器，勿开后台定时唤醒）。<strong>严禁将 RT 令牌导入 <span class="code-tag" style="color:var(--cinnabar);border-color:var(--cinnabar-border);">sub2api</span>、<span class="code-tag" style="color:var(--cinnabar);border-color:var(--cinnabar-border);">Antigravity Tools</span> 本地反代网关或任何 <span class="code-tag" style="color:var(--cinnabar);border-color:var(--cinnabar-border);">2api</span> 反代软件！</strong>反代调用极易触发谷歌 403 风控封号，请务必遵守原生客户端使用规范。
+      </div>
+    </section>
+
+    <!-- 章节三：方式二 网页登录与 2FA 防填错 -->
+    <section class="panel" id="method-web">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">叁</span>
+          <span>方式二：网页登录 &amp; 2FA 验证码防填错指南（必看）</span>
+        </h2>
+        <span class="channel-badge badge-teal">用于网页过人脸验证 / 提交改区 / 网页版 Gemini</span>
+      </div>
+
+      <div style="font-size:13.8px;color:var(--ink-2);">
+        在浏览器输入 <strong>① 登录邮箱</strong> 和 <strong>② 登录密码</strong> 后，Google 会弹出两步验证。<strong>很多人因为没看清当前页面是什么验证方式，把 6 位 2FA 动态码填进了邮箱验证码框里导致一直报错！</strong>请严格对照下方图示：
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-box wrong-box">
+          <div class="compare-head">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m15 9l-6 6m0-6l6 6"></path>
+            </svg>
+            <span>错误示范：千万别往这些框里填 2FA 动态码</span>
+          </div>
+          <div style="font-size:12.5px;color:#7f291c;">
+            如果网页上显示的是以下字样，<strong>绝对不能</strong>填 6 位 2FA 动态码：
+          </div>
+          <div class="google-mock">
+            <div class="google-opt opt-bad">
+              ✕ Get a verification code at ***@***<br />
+              <small style="color:var(--cinnabar);">（这是往邮箱发验证码，填 2FA 码必报错！请点左下角 Try another way 切换）</small>
+            </div>
+            <div class="google-opt opt-bad">
+              ✕ Confirm your recovery email<br />
+              <small style="color:var(--cinnabar);">（这是让你核对填完整的③辅助邮箱地址，不是填 6 位数字码！）</small>
+            </div>
+            <div class="google-opt opt-bad">
+              ✕ 直接把 32 位英文密钥当验证码填<br />
+              <small style="color:var(--cinnabar);">（ekbhlu5c... 是密钥种子，必须粘到本页顶部算出 6 位纯数字再填！）</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-box right-box">
+          <div class="compare-head">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m16 9l-5.5 5.5L8 12"></path>
+            </svg>
+            <span>正确操作：认准 Google Authenticator 身份验证器</span>
+          </div>
+          <div style="font-size:12.5px;color:#14533e;">
+            输完密码后若不是身份验证器页面，请先点左下角 <strong>「试试其他方式 / Try another way」</strong>，点选：
+          </div>
+          <div class="google-mock">
+            <div class="google-opt opt-good">
+              ✓ Get a verification code from the <strong>Google Authenticator</strong> app<br />
+              <small style="color:var(--jade);font-weight:500;">（中文显示：从 Google 身份验证器应用获取验证码）</small>
+            </div>
+            <div style="padding:9px 10px 3px;font-size:12.6px;color:var(--ink-2);">
+              👉 只有进入带有 <strong>Google Authenticator（身份验证器）</strong> 字样的 6 位输入框时，填入本页顶部生成的 <strong>6 位动态码</strong> 即可 100% 秒过！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skip-phone-box">
+        <div class="skip-phone-head">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+          <span>补充步骤：输入 2FA 后若弹出「确保您始终都能登录 / 添加辅助电话号码」→ 无需接码，直接点「取消 / 跳过」</span>
+        </div>
+        <div class="skip-phone-desc">
+          输完 6 位 2FA 动态码后，Google 经常会顺带弹出引导页让您「添加辅助电话号码」或「添加辅助邮箱」。<strong>千万不要去接码或填自己的手机号！</strong>直接点击右下角的 <strong>「取消」（或「跳过 / Not now / Skip」）</strong> 即可直接完成登录进入账号：
+        </div>
+        <div class="g-skip-mock">
+          <div class="g-skip-left">
+            <span class="g-logo"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span>
+            <div class="g-title">确保您始终都能登录</div>
+            <div class="g-sub">当您突然无法登录自己的 Google 账号时，我们会使用您的辅助联系信息来联系您。</div>
+          </div>
+          <div class="g-skip-right">
+            <div class="g-field-label"><span class="g-field-dot">!</span> 添加辅助电话号码（不用填！）</div>
+            <div class="g-fake-input">输入电话号码</div>
+            <div class="g-field-label"><span class="g-field-dot">!</span> 添加辅助邮箱（不用填！）</div>
+            <div class="g-fake-input">输入辅助邮箱</div>
+            <div class="g-skip-actions">
+              <span class="g-btn-cancel">👆 直接点这里：取消 / 跳过</span>
+              <span class="g-btn-save">保存</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章节四：四大常见情况排障 -->
+    <section class="panel" id="troubleshoot">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">肆</span>
+          <span>四大常见情况 1 分钟自助排障（99% 并非账号故障）</span>
+        </h2>
+        <span class="channel-badge badge-ochre">先对照自查 · 快速定位</span>
+      </div>
+
+      <div class="trouble-grid">
+        <div class="trouble-card t-cinnabar">
+          <div>
+            <div class="t-title">① 点击添加账号提示「导入 RT 失败 / 请求超时 / Network Error」？</div>
+            <p class="t-desc">
+              <strong>100% 是您本地网络节点没接管软件流量（不是 RT 坏了）！</strong>
+              桌面软件不走浏览器插件代理。请打开您的代理软件（Clash / v2rayN / Flclash），开启 <strong>「TUN 模式（虚拟网卡）」+「全局模式」</strong>，切换为 <strong>美国 / 日本 / 新加坡</strong> 节点后重导即可秒过。
+            </p>
+          </div>
+        </div>
+
+        <div class="trouble-card t-plum">
+          <div>
+            <div class="t-title">② 导入后显示 FREE 或提示 Verify your age（需验证年龄）？</div>
+            <p class="t-desc">
+              <strong>不是没会员，而是该账号尚未过谷歌人脸（满 18 岁年龄验证）！</strong>
+              按上方「方式二」在浏览器登录该号后，点下方按钮进入谷歌官网，选择 <strong>Take a selfie（自拍扫脸）</strong> 扫一下成年人正脸（1 分钟即过），回工具点 <strong>刷新</strong> 立变 <strong>PRO</strong>！
+            </p>
+          </div>
+          <div>
+            <a class="btn-a btn-plum" href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2m5-3s1.5 2 4 2s4-2 4-2M9 9h.01M15 9h.01"></path>
+              </svg>
+              <span>打开谷歌人脸年龄验证页 (age-verification)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="trouble-card t-ochre">
+          <div>
+            <div class="t-title">③ 提示地区不支持（not currently available in your location）？</div>
+            <p class="t-desc">
+              提示地区不可用并非账号问题！在浏览器登录该号并挂<strong>美国线路</strong>，点下方进入谷歌改区申请表：① 国家/地区选 <strong>美国（United States）</strong>；② 原因选 <strong>其他原因（Other reason）</strong>；③ 粘贴下方英文理由并点 <strong>提交（Submit）</strong> 即可（通常几小时~1天内生效）。
+            </p>
+          </div>
+          <div class="btn-group">
+            <a class="btn-a btn-copy" href="https://policies.google.com/country-association-form" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"></path>
+              </svg>
+              <span>打开谷歌改区申请表</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyRawText('I have relocated to this region and would like to update my Google account country association to match my current location.', '已复制英文改区理由')">复制英文改区理由</button>
+          </div>
+        </div>
+
+        <div class="trouble-card t-teal">
+          <div>
+            <div class="t-title">④ 账号安全与防封使用注意事项</div>
+            <ul class="t-list">
+              <li><strong style="color:var(--cinnabar);">严禁接入 sub2api / 2api 等反代软件！</strong>请使用本页 <strong>Cockpit Tools Clean</strong> 走 RT 凭证直接切入反重力官方客户端，违规反代极易触发 403 风控封号。</li>
+              <li><strong style="color:var(--cinnabar);">切勿首次登录后立即修改密码！</strong>新设备异地改密极易触发谷歌风控锁号，且<strong>一旦改密原卡密里的 RT 令牌会立即作废</strong>（建议稳定使用 3~5 天后再修改）。</li>
+              <li><strong>保持线路纯净稳定</strong>：切号完成后即可关闭切号工具，避免后台频繁轮询或跨地区乱跳节点，尽量固定使用美国 / 日本 / 新加坡单地区线路。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章节五：关于见舟 & 咨询联系 -->
+    <section class="panel contact-panel" id="contact" style="margin-bottom: 12px;">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">舟</span>
+          <span>关于见舟 · 关注与咨询</span>
+          <span class="seal-stamp">见舟</span>
+        </h2>
+        <span class="channel-badge badge-teal">免费教程分享 · 深度咨询请说明来意</span>
+      </div>
+
+      <div class="boundary-notice">
+        <div class="boundary-text">
+          本页面由 <strong>见舟</strong> 免费整理并公开分享，仅作为安装与使用参考教程，<strong>本人并非免费客服</strong>。常规安装与报错请优先对照上方步骤与排障指南自助解决。<br />
+          如确有 <strong>深度咨询、疑难协助或合作需求</strong>，可添加微信联系 —— <strong class="em-red">非免费客服，白嫖勿扰，添加请直接说明来意</strong>。
+        </div>
+        <div class="wechat-quick">
+          <span class="wx-pill">微信：DST10209</span>
+          <button type="button" class="btn-primary" onclick="copyRawText('DST10209', '已复制见舟微信号：DST10209（请说明来意）')">复制微信号</button>
+        </div>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-card qr-featured">
+          <div class="qr-channel-tag">微信 · 见舟</div>
+          <div class="qr-img-wrap" onclick="openLightbox('./assets/contact/wechat-qr.png', '见舟微信二维码', '微信号：DST10209（非免费客服，白嫖勿扰，添加请说明来意）')">
+            <img src="./assets/contact/wechat-qr.png" alt="见舟微信二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">DST10209</div>
+          <div class="qr-hint">深度咨询 / 合作<br />非免费客服 · 白嫖勿扰</div>
+          <button type="button" class="btn-copy qr-mini-btn" onclick="copyRawText('DST10209', '已复制见舟微信号：DST10209')">复制微信号</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">抖音 · 见舟</div>
+          <div class="qr-img-wrap" onclick="openLightbox('./assets/contact/douyin-qr.png', '见舟抖音二维码', '抖音号：74683161410 · 扫码关注获取更多 AI 实用内容')">
+            <img src="./assets/contact/douyin-qr.png" alt="见舟抖音二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">74683161410</div>
+          <div class="qr-hint">AI 实战技巧与工作流<br />点击二维码可放大</div>
+          <button type="button" class="btn-copy qr-mini-btn" onclick="copyRawText('74683161410', '已复制见舟抖音号：74683161410')">复制抖音号</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">视频号 · 见舟AI赋能</div>
+          <div class="qr-img-wrap" onclick="openLightbox('./assets/contact/channels-qr.png', '见舟AI赋能 视频号二维码', '微信扫码关注「见舟AI赋能」视频号')">
+            <img src="./assets/contact/channels-qr.png" alt="见舟AI赋能视频号二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">见舟AI赋能</div>
+          <div class="qr-hint">微信扫码关注视频号<br />同步更多 AI 工具分享</div>
+          <button type="button" class="btn-ghost qr-mini-btn" onclick="openLightbox('./assets/contact/channels-qr.png', '见舟AI赋能 视频号二维码', '微信扫码关注「见舟AI赋能」视频号')">放大扫码</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">微信公众号</div>
+          <div class="qr-img-wrap" onclick="openLightbox('./assets/contact/official-account-qr.jpg', '见舟公众号二维码', '微信扫码关注公众号，获取图文教程与更新通知')">
+            <img src="./assets/contact/official-account-qr.jpg" alt="见舟公众号二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">扫码关注</div>
+          <div class="qr-hint">图文教程与方法归档<br />点击二维码可放大</div>
+          <button type="button" class="btn-ghost qr-mini-btn" onclick="openLightbox('./assets/contact/official-account-qr.jpg', '见舟公众号二维码', '微信扫码关注公众号，获取图文教程与更新通知')">放大扫码</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <div class="footer-sign">
+        <span>一叶见舟 · 免费分享</span>
+        <span class="seal-stamp">见舟</span>
+      </div>
+      <div>
+        本指南纯静态运行于本地浏览器，不收集任何账号或密钥信息 · 源码托管于
+        <a href="https://github.com/tangchengjiao/antigravity-guide" target="_blank" rel="noopener">GitHub / antigravity-guide</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 二维码放大灯箱 -->
+  <div id="qrLightbox" class="lightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="二维码预览">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <div class="lightbox-title" id="lbTitle"></div>
+      <img id="lbImg" src="" alt="二维码大图" />
+      <div class="lightbox-sub" id="lbSub"></div>
+      <button type="button" class="btn-primary" onclick="closeLightbox()">关闭预览</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      let currentSecret = '';
+      let totpInterval = null;
+      let toastTimer = null;
+
+      /* ---------------- Toast & Clipboard ---------------- */
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg || '已复制到剪贴板';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2100);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      window.copyRawText = function (text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg || '已复制到剪贴板'),
+            () => {
+              if (fallbackCopy(text)) showToast(successMsg || '已复制到剪贴板');
+              else showToast('复制失败，请手动选中复制');
+            }
+          );
+        } else {
+          if (fallbackCopy(text)) showToast(successMsg || '已复制到剪贴板');
+          else showToast('复制失败，请手动选中复制');
+        }
+      };
+
+      window.copyText = function (id, successMsg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = (el.textContent || '').trim();
+        if (!val || val === '------') return;
+        window.copyRawText(val, successMsg || '已复制到剪贴板');
+      };
+
+      /* ---------------- QR Lightbox ---------------- */
+      window.openLightbox = function (src, title, sub) {
+        document.getElementById('lbImg').src = src;
+        document.getElementById('lbTitle').textContent = title || '';
+        document.getElementById('lbSub').textContent = sub || '';
+        document.getElementById('qrLightbox').classList.add('open');
+      };
+
+      window.closeLightbox = function () {
+        document.getElementById('qrLightbox').classList.remove('open');
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeLightbox();
+      });
+
+      /* ---------------- Sticky Nav Active Highlight ---------------- */
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 }
+        );
+        sections.forEach(sec => observer.observe(sec));
+      }
+
+      /* ---------------- Pure JS SHA-1 & HMAC-SHA1 (RFC 6238 TOTP) ---------------- */
+      function sha1Bytes(msgBytes) {
+        const len = msgBytes.length;
+        const bitLen = len * 8;
+        const paddedLen = Math.ceil((len + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(msgBytes);
+        buf[len] = 0x80;
+
+        const view = new DataView(buf.buffer);
+        const hi = Math.floor(bitLen / 0x100000000);
+        const lo = bitLen >>> 0;
+        view.setUint32(paddedLen - 8, hi, false);
+        view.setUint32(paddedLen - 4, lo, false);
+
+        let h0 = 0x67452301;
+        let h1 = 0xefcdab89;
+        let h2 = 0x98badcfe;
+        let h3 = 0x10325476;
+        let h4 = 0xc3d2e1f0;
+        const w = new Uint32Array(80);
+
+        for (let offset = 0; offset < paddedLen; offset += 64) {
+          for (let i = 0; i < 16; i++) {
+            w[i] = view.getUint32(offset + i * 4, false);
+          }
+          for (let i = 16; i < 80; i++) {
+            const x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+            w[i] = ((x << 1) | (x >>> 31)) >>> 0;
+          }
+
+          let a = h0, b = h1, c = h2, d = h3, e = h4;
+          for (let i = 0; i < 80; i++) {
+            let f, k;
+            if (i < 20) {
+              f = (b & c) | ((~b) & d);
+              k = 0x5a827999;
+            } else if (i < 40) {
+              f = b ^ c ^ d;
+              k = 0x6ed9eba1;
+            } else if (i < 60) {
+              f = (b & c) | (b & d) | (c & d);
+              k = 0x8f1bbcdc;
+            } else {
+              f = b ^ c ^ d;
+              k = 0xca62c1d6;
+            }
+            const temp = ((((a << 5) | (a >>> 27)) >>> 0) + f + e + k + w[i]) >>> 0;
+            e = d;
+            d = c;
+            c = ((b << 30) | (b >>> 2)) >>> 0;
+            b = a;
+            a = temp;
+          }
+
+          h0 = (h0 + a) >>> 0;
+          h1 = (h1 + b) >>> 0;
+          h2 = (h2 + c) >>> 0;
+          h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0;
+        }
+
+        const out = new Uint8Array(20);
+        const outView = new DataView(out.buffer);
+        outView.setUint32(0, h0, false);
+        outView.setUint32(4, h1, false);
+        outView.setUint32(8, h2, false);
+        outView.setUint32(12, h3, false);
+        outView.setUint32(16, h4, false);
+        return out;
+      }
+
+      function hmacSha1(keyBytes, msgBytes) {
+        const blockSize = 64;
+        const key = keyBytes.length > blockSize ? sha1Bytes(keyBytes) : keyBytes;
+        const paddedKey = new Uint8Array(blockSize);
+        paddedKey.set(key);
+
+        const oKeyPad = new Uint8Array(blockSize);
+        const iKeyPad = new Uint8Array(blockSize);
+        for (let i = 0; i < blockSize; i++) {
+          oKeyPad[i] = paddedKey[i] ^ 0x5c;
+          iKeyPad[i] = paddedKey[i] ^ 0x36;
+        }
+
+        const inner = new Uint8Array(blockSize + msgBytes.length);
+        inner.set(iKeyPad);
+        inner.set(msgBytes, blockSize);
+        const innerHash = sha1Bytes(inner);
+
+        const outer = new Uint8Array(blockSize + innerHash.length);
+        outer.set(oKeyPad);
+        outer.set(innerHash, blockSize);
+        return sha1Bytes(outer);
+      }
+
+      function base32ToBytes(base32) {
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+        const clean = base32.toUpperCase().replace(/[^A-Z2-7]/g, '');
+        if (!clean) return null;
+        let bits = 0;
+        let value = 0;
+        const output = [];
+        for (let i = 0; i < clean.length; i++) {
+          const idx = alphabet.indexOf(clean[i]);
+          if (idx === -1) continue;
+          value = (value << 5) | idx;
+          bits += 5;
+          if (bits >= 8) {
+            output.push((value >>> (bits - 8)) & 0xff);
+            bits -= 8;
+          }
+        }
+        return output.length ? new Uint8Array(output) : null;
+      }
+
+      function computeTotp(secret) {
+        const keyBytes = base32ToBytes(secret);
+        if (!keyBytes) return null;
+        const epoch = Math.floor(Date.now() / 1000);
+        const counter = Math.floor(epoch / 30);
+        const counterBytes = new Uint8Array(8);
+        const view = new DataView(counterBytes.buffer);
+        view.setUint32(0, Math.floor(counter / 0x100000000), false);
+        view.setUint32(4, counter >>> 0, false);
+
+        const digest = hmacSha1(keyBytes, counterBytes);
+        const offset = digest[digest.length - 1] & 0x0f;
+        const code =
+          (((digest[offset] & 0x7f) << 24) |
+            ((digest[offset + 1] & 0xff) << 16) |
+            ((digest[offset + 2] & 0xff) << 8) |
+            (digest[offset + 3] & 0xff)) %
+          1000000;
+        const remaining = 30 - (epoch % 30);
+        return {
+          code: String(code).padStart(6, '0'),
+          remaining: remaining
+        };
+      }
+
+      function stopTotpTimer() {
+        if (totpInterval) {
+          clearInterval(totpInterval);
+          totpInterval = null;
+        }
+      }
+
+      function updateTotpDisplay() {
+        if (!currentSecret) return;
+        const res = computeTotp(currentSecret);
+        if (!res) return;
+        document.getElementById('valTotp').textContent = res.code;
+        const timerEl = document.getElementById('totpTimer');
+        timerEl.textContent = '剩余 ' + res.remaining + ' 秒自动刷新（不足 5 秒时请等下一组）';
+        timerEl.classList.toggle('expiring', res.remaining <= 5);
+      }
+
+      /* ---------------- Card Parser ---------------- */
+      function normalizeSecret(str) {
+        if (!str) return '';
+        const trimmed = str.trim();
+        const uriMatch = trimmed.match(/[?&]secret=([A-Za-z2-7=]+)/i);
+        if (uriMatch) return uriMatch[1].replace(/=+$/, '').toUpperCase();
+        return trimmed.replace(/[\s-]+/g, '').replace(/=+$/, '').toUpperCase();
+      }
+
+      function isLikelyBase32Secret(str) {
+        const cleaned = normalizeSecret(str);
+        return cleaned.length >= 16 && /^[A-Z2-7]+$/.test(cleaned);
+      }
+
+      function isLikelyEmail(str) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str.trim());
+      }
+
+      function isLikelyRt(str) {
+        return /^1\/\/[A-Za-z0-9_\-.]+/.test(str.trim());
+      }
+
+      function showError(msg) {
+        const box = document.getElementById('errorBox');
+        if (!msg) {
+          box.style.display = 'none';
+          box.textContent = '';
+        } else {
+          box.textContent = msg;
+          box.style.display = 'block';
+        }
+      }
+
+      function setBox(boxId, valId, value) {
+        const box = document.getElementById(boxId);
+        const valEl = document.getElementById(valId);
+        if (value) {
+          if (valEl) valEl.textContent = value;
+          box.style.display = 'flex';
+        } else {
+          if (valEl) valEl.textContent = '';
+          box.style.display = 'none';
+        }
+      }
+
+      window.parseCard = function () {
+        const raw = (document.getElementById('rawInput').value || '').trim();
+        stopTotpTimer();
+        currentSecret = '';
+        showError('');
+
+        const grid = document.getElementById('resultGrid');
+        if (!raw) {
+          grid.classList.remove('visible');
+          showError('请先在上方输入框粘贴整行卡密（或单独粘贴 2FA 密钥 / RT 令牌）。');
+          return;
+        }
+
+        const firstLine = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)[0] || raw;
+        let email = '';
+        let pass = '';
+        let recovery = '';
+        let secret = '';
+        let rt = '';
+
+        if (firstLine.includes('----')) {
+          const parts = firstLine.split(/\s*----\s*/).map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 5) {
+            email = parts[0];
+            pass = parts[1];
+            parts.slice(2).forEach(item => {
+              if (!rt && isLikelyRt(item)) rt = item;
+              else if (!recovery && isLikelyEmail(item)) recovery = item;
+              else if (!secret && isLikelyBase32Secret(item)) secret = normalizeSecret(item);
+            });
+            if (!recovery && isLikelyEmail(parts[2])) recovery = parts[2];
+            if (!secret && !isLikelyEmail(parts[3]) && !isLikelyRt(parts[3])) secret = normalizeSecret(parts[3]);
+            if (!rt && parts[4]) rt = parts[4];
+          } else if (parts.length === 4) {
+            email = parts[0];
+            pass = parts[1];
+            parts.slice(2).forEach(item => {
+              if (!rt && isLikelyRt(item)) rt = item;
+              else if (!recovery && isLikelyEmail(item)) recovery = item;
+              else if (!secret && isLikelyBase32Secret(item)) secret = normalizeSecret(item);
+            });
+            if (!secret && !isLikelyRt(parts[2]) && !isLikelyEmail(parts[2])) secret = normalizeSecret(parts[2]);
+            if (!rt && parts[3] && parts[3] !== secret && parts[3] !== recovery) rt = parts[3];
+          } else {
+            parts.forEach((item, idx) => {
+              if (!rt && isLikelyRt(item)) rt = item;
+              else if (!email && isLikelyEmail(item)) email = item;
+              else if (!recovery && isLikelyEmail(item)) recovery = item;
+              else if (!secret && isLikelyBase32Secret(item)) secret = normalizeSecret(item);
+              else if (!pass && idx <= 1) pass = item;
+            });
+          }
+        } else {
+          if (isLikelyRt(firstLine)) {
+            rt = firstLine;
+          } else if (isLikelyBase32Secret(firstLine) || /secret=/i.test(firstLine)) {
+            secret = normalizeSecret(firstLine);
+          } else if (isLikelyEmail(firstLine)) {
+            email = firstLine;
+          } else {
+            grid.classList.remove('visible');
+            showError('未能识别卡密格式，请确认包含 "----" 分隔符，或粘贴有效的 2FA Base32 密钥 / 1// 开头的 RT 令牌。');
+            return;
+          }
+        }
+
+        if (!email && !pass && !recovery && !secret && !rt) {
+          grid.classList.remove('visible');
+          showError('未能拆解出有效字段，请检查输入内容是否完整。');
+          return;
+        }
+
+        setBox('boxRt', 'valRt', rt);
+        setBox('boxEmail', 'valEmail', email);
+        setBox('boxPass', 'valPass', pass);
+        setBox('boxRecovery', 'valRecovery', recovery);
+        setBox('boxSecret', 'valSecret', secret);
+
+        if (secret && computeTotp(secret)) {
+          currentSecret = secret;
+          document.getElementById('boxTotp').style.display = 'flex';
+          updateTotpDisplay();
+          totpInterval = setInterval(updateTotpDisplay, 1000);
+        } else {
+          document.getElementById('boxTotp').style.display = 'none';
+        }
+
+        grid.classList.add('visible');
+        showToast('卡密拆解完成');
+      };
+
+      window.clearAll = function () {
+        document.getElementById('rawInput').value = '';
+        stopTotpTimer();
+        currentSecret = '';
+        showError('');
+        document.getElementById('resultGrid').classList.remove('visible');
+        ['boxRt', 'boxTotp', 'boxEmail', 'boxPass', 'boxRecovery', 'boxSecret'].forEach(id => {
+          document.getElementById(id).style.display = 'none';
+        });
+      };
+
+      const inputEl = document.getElementById('rawInput');
+      inputEl.addEventListener('input', function () {
+        if (this.value.includes('----')) {
+          window.parseCard();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
