@@ -924,6 +924,129 @@
     .t-list li { margin-bottom: 6px; }
     .t-list li:last-child { margin-bottom: 0; }
 
+    /* 进阶：Google Verify your info 扫码风控弹窗模拟 */
+    .qr-verify-box {
+      margin-top: 12px;
+      background: var(--ochre-tint);
+      border: 1px solid var(--ochre-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .qr-verify-head {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ochre);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .qr-verify-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 13px;
+      line-height: 1.65;
+    }
+    .g-qr-mock {
+      background: #ffffff;
+      color: #1f1f1f;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 4px 16px rgba(28, 36, 41, 0.08);
+    }
+    .g-qr-left .g-logo { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; display: inline-block; }
+    .g-qr-title { font-size: 18px; font-weight: 700; color: #1f1f1f; margin-bottom: 6px; line-height: 1.3; }
+    .g-qr-sub { font-size: 12.2px; color: #5f6368; line-height: 1.5; }
+    .g-qr-choose { font-size: 14.5px; font-weight: 700; color: #1f1f1f; margin-bottom: 2px; }
+    .g-qr-choose-sub { font-size: 12px; color: #5f6368; margin-bottom: 10px; }
+    .g-qr-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+      border: 1px solid #dadce0;
+      background: #fafafa;
+    }
+    .g-qr-opt:last-child { margin-bottom: 0; }
+    .g-qr-opt.opt-pick {
+      border: 2px solid var(--cinnabar);
+      background: #fff8f7;
+      box-shadow: 0 3px 12px rgba(184, 59, 42, 0.12);
+    }
+    .g-qr-opt.opt-dim { background: #f8f9fa; border-color: #e0e3e7; }
+    .g-qr-opt-ico {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--cinnabar);
+    }
+    .g-qr-opt.opt-dim .g-qr-opt-ico { color: #5f6368; }
+    .g-qr-opt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .g-qr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--cinnabar);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .g-qr-opt-sub { font-size: 12px; color: #444746; line-height: 1.5; }
+    .qr-verify-tips {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .qr-verify-tips li {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+    .qr-verify-tips li strong.tip-key { color: var(--ink); }
+    .order-chain {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 4px 0 2px;
+      vertical-align: middle;
+    }
+    .order-node {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
     /* 底部见舟专属名片与四渠道二维码 */
     .contact-panel {
       background: linear-gradient(180deg, #fcfbf8 0%, #f5f0e5 100%);
@@ -1014,7 +1137,7 @@
     }
     @media (max-width: 720px) {
       .result-grid, .dl-grid, .compare-grid, .trouble-grid, .tab-sim, .g-skip-mock,
-      .proxy-sim-grid, .flow-steps-grid, .pitfall-grid {
+      .g-qr-mock, .proxy-sim-grid, .flow-steps-grid, .pitfall-grid {
         grid-template-columns: 1fr;
       }
       .form-row-sim { grid-template-columns: 1fr; gap: 4px; }
@@ -1049,6 +1172,7 @@
         <a class="nav-link" href="#method-web">网页2FA</a>
         <a class="nav-link" href="#age-verify">扫码过年龄</a>
         <a class="nav-link" href="#troubleshoot">排障改区</a>
+        <a class="nav-link" href="#advanced-risk">7天改密风控</a>
         <a class="nav-link" href="#contact">关于见舟</a>
       </div>
     </div>
@@ -1720,10 +1844,10 @@
         <!-- 卡片 3：防封红线与日常维护 -->
         <div class="trouble-card t-teal">
           <div>
-            <div class="t-title">③ 账号安全与防封使用注意事项（必读）</div>
+            <div class="t-title">③ 账号安全、防封红线与 7 天冷静期（必读）</div>
             <ul class="t-list">
-              <li><strong style="color:var(--cinnabar);">严禁接入 sub2api / 2api 等反代软件！</strong>请使用本页 <strong>Cockpit Tools Clean</strong> 走 RT 凭证直接切入官方客户端，反代调用极易触发 403 风控封号。</li>
-              <li><strong style="color:var(--cinnabar);">切勿首次登录后立即修改密码！</strong>新设备异地改密极易触发谷歌风控锁号，且<strong>一旦改密原卡密里的 RT 令牌会立即作废</strong>（建议稳定使用 3~5 天后再改）。</li>
+              <li><strong style="color:var(--cinnabar);">严禁接入 sub2api / 2api 等反代软件，切勿同 IP / 同设备批量多登！</strong>请使用本页 <strong>Cockpit Tools Clean</strong> 走 RT 凭证直接切入官方客户端，反代调用或同环境大批量串登极易触发 403 风控封号。</li>
+              <li><strong style="color:var(--cinnabar);">新设备 7 天风控冷静期（切勿刚登就改密 / 改 2FA / 删辅助邮箱）！</strong>刚登就改极易触发谷歌扫码验证或锁号，且<strong>一旦改密原卡密里的 RT 令牌会立即作废</strong>。如需改成自己的安全信息，请稳登<strong>满 7 天</strong>后再按下方「第柒节」顺序操作。</li>
               <li><strong>保持线路纯净稳定</strong>：切号成功后可关闭切号工具，避免后台频繁轮询或跨国家乱跳节点 IP。</li>
             </ul>
           </div>
@@ -1731,7 +1855,105 @@
       </div>
     </section>
 
-    <!-- 章节七：关于见舟 & 咨询联系 -->
+    <!-- 章节七：进阶建议 —— 7 天改密 & 网页风控弹窗处理 -->
+    <section class="panel" id="advanced-risk">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">柒</span>
+          <span>进阶建议：7 天改密 &amp; 网页风控弹窗处理</span>
+        </h2>
+        <span class="channel-badge badge-ochre">非必看 · 日常用方式一 RT 直登无需操作</span>
+      </div>
+
+      <p style="margin:0 0 12px;font-size:13.8px;color:var(--ink-2);">
+        日常使用反重力请优先按上方 <strong>「方式一」用 RT 令牌免密直登</strong>，无需网页折腾。仅当您需要<strong>长期把独享号改成自己的安全信息</strong>，或极少数情况下<strong>网页登录 / 改密触发 Google 真人校验弹窗</strong>时，对照下方保姆级图解处理即可：
+      </p>
+
+      <div class="qr-verify-box">
+        <div class="qr-verify-head">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"></path>
+          </svg>
+          <span>若网页登录或改密弹出「Verify your info to continue（验证您的信息）」</span>
+        </div>
+        <div class="qr-verify-desc">
+          这是 Google 针对<strong>新设备立刻改密</strong>或<strong>公共梯子 IP</strong> 触发的真人校验。<strong>无需在手机登录此号，也不会绑定您的手机</strong>，按下方场景对号入座处理即可：
+        </div>
+
+        <!-- Google Verify your info 弹窗仿真图 -->
+        <div class="g-qr-mock">
+          <div class="g-qr-left">
+            <span class="g-logo"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span>
+            <div class="g-qr-title">Verify your info to continue</div>
+            <div class="g-qr-sub">Google needs to verify some info about your device or phone number before you can continue.</div>
+          </div>
+          <div class="g-qr-right">
+            <div class="g-qr-choose">Choose a way to verify</div>
+            <div class="g-qr-choose-sub">This should take only a few moments</div>
+
+            <div class="g-qr-opt opt-pick">
+              <svg class="g-qr-opt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3z"></path>
+              </svg>
+              <div>
+                <div class="g-qr-opt-title">
+                  <span>Scan QR code</span>
+                  <span class="g-qr-pill">推荐 · 自带相机直接扫</span>
+                </div>
+                <div class="g-qr-opt-sub">
+                  无需在手机登此号！直接用手机自带<strong>「相机」</strong>扫码按提示完成（实测<strong>香港节点 + 国内 +86 手机号</strong>可正常过）。
+                </div>
+              </div>
+            </div>
+
+            <div class="g-qr-opt opt-dim">
+              <svg class="g-qr-opt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M8 9h8M8 13h5"></path>
+              </svg>
+              <div>
+                <div class="g-qr-opt-title"><span>Verify your phone number</span></div>
+                <div class="g-qr-opt-sub">
+                  收短信验证码验证；若当前节点受阻，优先切香港节点走上方扫码，或换无痕模式 / 手机端登录。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三大场景保姆级处理方案 -->
+        <ul class="qr-verify-tips">
+          <li>
+            <strong class="tip-key">① 刚登就改密 / 改 2FA 弹出的：</strong>
+            <strong style="color:var(--cinnabar);">直接取消别改！</strong> Google 对新设备有 <strong>7 天风控冷静期</strong>，同一设备 / 浏览器稳登满 7 天后再改安全信息通常不再触发。
+          </li>
+          <li>
+            <strong class="tip-key">② 电脑网页登录弹出的（手机扫码真人校验要点）：</strong>
+            点击上方红框 <strong style="color:var(--cinnabar);">Scan QR code</strong>，<strong>无需在手机登录此账号</strong>，直接用手机自带<strong>「相机」</strong>扫屏幕二维码按提示验证即可（实测挂<strong>香港节点 + 国内 +86 手机号</strong>可直接通过；注意：如遇发不出短信切勿重复扣费，可换干净节点 + 无痕模式，或改用手机浏览器 / Gmail App 登录）。
+          </li>
+          <li>
+            <strong class="tip-key">③ 独享号稳登满 7 天后的完整改号顺序：</strong>
+            进入 <strong>「Google 账号管理 → 安全性 → 登录 Google 的方式」</strong>，按此顺序依次更换：
+            <span class="order-chain">
+              <span class="order-node">1. 更换 2FA 身份验证器</span>
+              <span>→</span>
+              <span class="order-node">2. 修改登录密码</span>
+              <span>→</span>
+              <span class="order-node">3. 删除 / 更换辅助邮箱</span>
+            </span>
+            <br /><span style="font-size:12px;color:var(--cinnabar);font-weight:600;">⚠️ 特别注意：修改登录密码后，原卡密里的 RT 令牌会立即失效，后续需改用方式二登录或重新导出新令牌。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 章节八：关于见舟 & 咨询联系 -->
     <section class="panel contact-panel" id="contact" style="margin-bottom: 12px;">
       <div class="panel-head">
         <h2 class="panel-title">
