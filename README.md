@@ -2,7 +2,8 @@
 
 本页面由 **见舟** 免费整理分享，面向零基础用户提供一步步的图文界面操作指引，涵盖卡密拆解、2FA 实时动态码计算、TUN 虚拟网卡设置、RT 免密切号、Google 手机扫码过 18+ 年龄验证与地区改区填表全流程。
 
-- **在线访问地址**：[https://tangchengjiao.github.io/antigravity-guide/](https://tangchengjiao.github.io/antigravity-guide/)
+- **在线访问地址（上篇：安装配置 · 卡密拆解 · 2FA/RT 登录与排障）**：[https://tangchengjiao.github.io/antigravity-guide/](https://tangchengjiao.github.io/antigravity-guide/)
+- **在线访问地址（下篇：Google Antigravity 从 0 到 1 小白实操图文手册 · 18 张官方真实界面截图）**：[https://tangchengjiao.github.io/antigravity-guide/handbook.html](https://tangchengjiao.github.io/antigravity-guide/handbook.html)
 - **隐私与脱敏说明**：全部卡密拆解与 TOTP 2FA 计算均在本地浏览器内离线完成，零数据上传；页面内所有界面图解均采用纯虚拟脱敏示例，不涉及任何真实账号信息。
 
 ## 内容导览

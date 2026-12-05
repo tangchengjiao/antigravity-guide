@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity（反重力）从 0 到 1 小白实操图文手册 · 见舟手记</title>
+  <meta name="description" content="见舟免费整理分享的 Google Antigravity（反重力）从 0 到 1 小白真实界面实操图文手册：18 张官方真实界面截图对照、Knowledge Work 简洁办公布局、安全权限四档设置、语音对话、内置浏览器、插件市场与定时自动化。" />
+  <style>
+    :root {
+      /* 东方宣纸与墨韵色系（与安装登录篇完全统一） */
+      --paper: #f6f3ec;
+      --paper-deep: #ede7da;
+      --card: #fcfbf8;
+      --card-soft: #f3efe5;
+      --line: #e2dacb;
+      --line-strong: #cfc4b0;
+
+      /* 墨阶文字 */
+      --ink: #1c2429;
+      --ink-2: #3d4850;
+      --ink-3: #6c777e;
+
+      /* 东方语义色 */
+      --teal: #1d4e56;
+      --teal-hover: #153c43;
+      --teal-tint: rgba(29, 78, 86, 0.08);
+      --teal-border: rgba(29, 78, 86, 0.24);
+
+      --cinnabar: #b83b2a;
+      --cinnabar-tint: #fdf3f1;
+      --cinnabar-border: rgba(184, 59, 42, 0.28);
+
+      --jade: #1e6b52;
+      --jade-tint: #eef7f3;
+      --jade-border: rgba(30, 107, 82, 0.28);
+
+      --ochre: #9a6518;
+      --ochre-tint: #fbf6ea;
+      --ochre-border: rgba(154, 101, 24, 0.30);
+
+      --plum: #5b3e7a;
+      --plum-tint: #f6f1fa;
+      --plum-border: rgba(91, 62, 122, 0.28);
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 1px 2px rgba(28, 36, 41, 0.04), 0 8px 24px rgba(28, 36, 41, 0.045);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --base-font: 15.5px;
+    }
+
+    html.large-text { --base-font: 19px; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: var(--base-font); }
+    ::selection { background: rgba(29, 78, 86, 0.18); color: var(--ink); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 18% -6%, rgba(29, 78, 86, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 88% 4%, rgba(184, 59, 42, 0.055), transparent 60%),
+        linear-gradient(180deg, #f8f5ef 0%, #f5f1e8 100%);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部阅读进度条 */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--cinnabar));
+      z-index: 200;
+    }
+
+    /* 顶部粘性导航栏 */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .boat-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #f6f3ec;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(29, 78, 86, 0.22);
+    }
+    .nav-brand-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--cinnabar);
+      color: var(--cinnabar);
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: rgba(184, 59, 42, 0.05);
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-link:hover { background: var(--teal-tint); color: var(--teal); }
+    .nav-link.active { background: var(--teal); color: #fcfbf8; }
+    .nav-link.switch-part {
+      background: var(--cinnabar-tint);
+      border: 1px solid var(--cinnabar-border);
+      color: var(--cinnabar);
+      font-weight: 700;
+    }
+    .nav-link.switch-part:hover { background: var(--cinnabar); color: #fff; }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: var(--sans);
+      white-space: nowrap;
+    }
+    .tool-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .tool-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    /* 主容器 */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 76px;
+    }
+
+    /* 上下篇联动条 */
+    .series-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+    .series-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: var(--card-soft);
+    }
+    .series-pill:hover { border-color: var(--teal); color: var(--teal); }
+    .series-pill.current { background: var(--teal); color: #fcfbf8; border-color: var(--teal); }
+
+    /* Hero 书卷卷首 */
+    .hero-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 72px;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, #3a757e 55%, var(--cinnabar) 100%);
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .author-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--jade-tint);
+      border: 1px solid var(--jade-border);
+      color: var(--jade);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 0.8rem;
+      color: var(--ink-3);
+    }
+    .meta-chip {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    /* 快捷目录卡片 */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .toc-card {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .toc-card:hover { border-color: var(--teal); background: var(--teal-tint); color: var(--teal); }
+    .toc-idx {
+      width: 22px; height: 22px; border-radius: 5px;
+      background: var(--teal); color: #fcfbf8;
+      font-family: var(--serif); font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* 通用章节面板 */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 72px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 13px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chapter-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--teal);
+      color: #fcfbf8;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .chapter-no.c-red { background: var(--cinnabar); }
+    .chapter-no.c-jade { background: var(--jade); }
+    .chapter-no.c-ochre { background: var(--ochre); }
+    .chapter-no.c-plum { background: var(--plum); }
+
+    .channel-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .badge-teal { background: var(--teal-tint); border: 1px solid var(--teal-border); color: var(--teal); }
+    .badge-jade { background: var(--jade-tint); border: 1px solid var(--jade-border); color: var(--jade); }
+    .badge-ochre { background: var(--ochre-tint); border: 1px solid var(--ochre-border); color: var(--ochre); }
+    .badge-plum { background: var(--plum-tint); border: 1px solid var(--plum-border); color: var(--plum); }
+    .badge-red { background: var(--cinnabar-tint); border: 1px solid var(--cinnabar-border); color: var(--cinnabar); }
+
+    .panel h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3.5px solid var(--teal);
+    }
+    .panel p { margin: 0 0 12px; color: var(--ink-2); }
+
+    /* 真实界面截图卡片 */
+    .shot-card {
+      margin: 16px 0 22px;
+      background: var(--card-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--paper-deep);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+    .shot-title { font-weight: 800; color: var(--ink); }
+    .shot-zoom-hint { font-size: 0.75rem; color: var(--teal); font-weight: 700; }
+    .shot-stage {
+      background: #0d1017;
+      padding: 13px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .shot-stage img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 7px;
+      border: 1px solid #2a3142;
+    }
+    .shot-stage.narrow img { max-width: 400px; }
+    .shot-stage.medium img { max-width: 660px; }
+    .shot-notes {
+      padding: 13px 16px;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+    .shot-notes strong { color: var(--ink); }
+    .shot-map { margin: 8px 0 0; padding-left: 19px; }
+    .shot-map li { margin-bottom: 6px; }
+    .shot-map li:last-child { margin-bottom: 0; }
+
+    /* 提示框 */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 14px 0;
+      border: 1px solid;
+      border-left-width: 4px;
+      font-size: 0.9rem;
+    }
+    .callout-title { font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+    .callout p:last-child { margin-bottom: 0; }
+    .c-teal { background: var(--teal-tint); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .c-jade { background: var(--jade-tint); border-color: var(--jade-border); border-left-color: var(--jade); }
+    .c-ochre { background: var(--ochre-tint); border-color: var(--ochre-border); border-left-color: var(--ochre); }
+    .c-red { background: var(--cinnabar-tint); border-color: var(--cinnabar-border); border-left-color: var(--cinnabar); }
+    .c-plum { background: var(--plum-tint); border-color: var(--plum-border); border-left-color: var(--plum); }
+
+    /* 行内按钮名与代码 */
+    kbd, code.btn-name {
+      display: inline-block;
+      background: #1c2429;
+      color: #fcfbf8;
+      font-family: var(--mono);
+      font-size: 0.82em;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      vertical-align: 1px;
+    }
+    code.inline {
+      background: var(--card-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--cinnabar);
+      font-family: var(--mono);
+      font-size: 0.85em;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* 卡片网格 */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px; }
+    .box-card {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+    }
+    .box-card.highlight { background: var(--teal-tint); border: 1.5px solid var(--teal); }
+    .box-card h4 { margin: 6px 0; font-size: 0.96rem; font-weight: 800; color: var(--ink); }
+    .box-card p { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink-2); }
+    .box-card p:last-child { margin-bottom: 0; }
+
+    .chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .chip-teal { background: var(--teal); color: #fff; }
+    .chip-jade { background: var(--jade-tint); color: var(--jade); border: 1px solid var(--jade-border); }
+    .chip-ochre { background: var(--ochre-tint); color: var(--ochre); border: 1px solid var(--ochre-border); }
+    .chip-red { background: var(--cinnabar-tint); color: var(--cinnabar); border: 1px solid var(--cinnabar-border); }
+    .chip-gray { background: #e5e7eb; color: #374151; }
+
+    /* 步骤列表 */
+    .steps-ol { list-style: none; margin: 12px 0 18px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .steps-ol li {
+      display: flex; gap: 12px; background: var(--card-soft); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 13px 15px; align-items: flex-start;
+    }
+    .s-num {
+      width: 26px; height: 26px; border-radius: 6px; background: var(--teal); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .s-body { font-size: 0.9rem; color: var(--ink-2); }
+    .s-body strong { color: var(--ink); }
+
+    /* 表格 */
+    .table-wrap { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    table.spec-table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.86rem; }
+    table.spec-table th {
+      background: var(--card-soft); color: var(--ink); font-weight: 800;
+      text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line-strong);
+    }
+    table.spec-table td { padding: 10px 13px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+    table.spec-table tr:last-child td { border-bottom: none; }
+
+    /* 提示词一键复制框 */
+    .prompt-box {
+      background: #181d27;
+      color: #f1f5f9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 12px 0 18px;
+      border: 1px solid #2e3647;
+    }
+    .prompt-head {
+      background: #11151d;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #283042;
+    }
+    .prompt-label { font-size: 0.8rem; font-weight: 700; color: #fde68a; }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .copy-btn:hover { background: var(--teal); border-color: var(--teal); }
+    .copy-btn.copied { background: var(--jade); border-color: var(--jade); }
+    .prompt-content {
+      margin: 0;
+      padding: 13px 15px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--sans);
+    }
+
+    /* 实操核对清单 */
+    .check-box {
+      background: var(--jade-tint);
+      border: 1.5px solid var(--jade-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .check-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; flex-wrap: wrap; }
+    .check-track { flex: 1; min-width: 150px; height: 9px; background: #cdece0; border-radius: 999px; overflow: hidden; }
+    .check-fill { height: 100%; width: 0%; background: var(--jade); }
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 8px; background: #fff; border: 1px solid var(--line);
+      border-radius: 8px; padding: 9px 11px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .check-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--jade); flex-shrink: 0; }
+    .check-item.done { background: #f0faf6; border-color: var(--jade-border); color: var(--jade); }
+    .grad-banner {
+      display: none; margin-top: 12px; padding: 12px 15px; border-radius: 9px;
+      background: var(--teal); color: #fff; font-weight: 800; text-align: center; font-size: 0.9rem;
+    }
+    .grad-banner.show { display: block; }
+
+    /* 底部见舟名片与四渠道二维码（与 index.html 完全一致） */
+    .contact-panel {
+      background: linear-gradient(180deg, #fcfbf8 0%, #f5f0e5 100%);
+      border: 1px solid var(--line-strong);
+    }
+    .boundary-notice {
+      background: var(--ochre-tint);
+      border: 1px solid var(--ochre-border);
+      border-left: 4px solid var(--cinnabar);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .boundary-text { font-size: 0.88rem; color: var(--ink-2); flex: 1; min-width: 240px; }
+    .boundary-text strong.em-red { color: var(--cinnabar); }
+    .wechat-quick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .wx-pill {
+      display: inline-flex; align-items: center; background: #fff;
+      border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 11px;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--teal);
+    }
+    .btn-primary, .btn-copy, .btn-ghost {
+      cursor: pointer; border-radius: 7px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600;
+      font-family: var(--sans); border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--teal); color: #fcfbf8; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-copy { background: var(--teal-tint); color: var(--teal); border-color: var(--teal-border); }
+    .btn-copy:hover { background: var(--teal); color: #fcfbf8; }
+    .btn-ghost { background: var(--card-soft); color: var(--ink-2); border-color: var(--line-strong); }
+    .btn-ghost:hover { background: var(--paper-deep); color: var(--ink); }
+
+    .qr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .qr-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 13px 11px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 7px;
+    }
+    .qr-card.qr-featured { border-color: var(--teal-border); background: linear-gradient(180deg, #fff 0%, #f4f9f9 100%); }
+    .qr-channel-tag { font-family: var(--serif); font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+    .qr-img-wrap {
+      width: 136px; height: 136px; padding: 6px; border-radius: 10px;
+      background: #fff; border: 1px solid var(--line); cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .qr-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+    .qr-id { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+    .qr-hint { font-size: 0.74rem; color: var(--ink-3); line-height: 1.4; }
+    .qr-mini-btn { padding: 4px 10px; font-size: 0.75rem; }
+
+    /* 页脚 */
+    .site-footer { text-align: center; padding: 18px 10px 8px; color: var(--ink-3); font-size: 0.8rem; }
+    .footer-sign {
+      font-family: var(--serif); color: var(--ink-2); font-size: 0.9rem;
+      letter-spacing: 0.08em; margin-bottom: 6px; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .site-footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* 截图全屏灯箱 & 二维码灯箱 */
+    .shot-lightbox {
+      position: fixed; inset: 0; background: rgba(14, 18, 24, 0.88); backdrop-filter: blur(4px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 1000; padding: 20px; cursor: zoom-out;
+    }
+    .shot-lightbox.open { display: flex; }
+    .shot-lightbox img {
+      max-width: 94vw; max-height: 82vh; border-radius: 10px;
+      border: 2px solid #3c465c; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .shot-lightbox-cap {
+      margin-top: 12px; color: #e2e8f0; font-size: 0.88rem; font-weight: 600;
+      text-align: center; max-width: 820px;
+    }
+
+    .qr-lightbox {
+      position: fixed; inset: 0; background: rgba(28, 36, 41, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 1050; padding: 20px;
+    }
+    .qr-lightbox.open { display: flex; }
+    .qr-lightbox-card {
+      background: #fcfbf8; border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 20px 22px; max-width: 340px; width: 100%; text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .qr-lightbox-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+    .qr-lightbox-card img {
+      width: 240px; height: 240px; max-width: 100%; object-fit: contain;
+      border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 8px;
+    }
+    .qr-lightbox-sub { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 14px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: var(--teal); color: #fcfbf8; font-weight: 600; padding: 9px 20px;
+      border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none;
+      transition: opacity 0.18s ease; z-index: 1200; box-shadow: 0 10px 26px rgba(29, 78, 86, 0.28);
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 840px) {
+      .toc-grid, .qr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2, .check-grid { grid-template-columns: 1fr; }
+      .hero-banner, .panel { padding: 18px 15px; }
+      .hero-title { font-size: 1.42rem; }
+      .nav-tools .print-btn { display: none; }
+    }
+    @media (max-width: 480px) {
+      .toc-grid, .qr-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .sticky-nav, .read-progress, .series-bar, .copy-btn, .shot-zoom-hint, .shot-lightbox, .qr-lightbox, .toast {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+      .hero-banner, .panel { box-shadow: none; break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+
+  <!-- 顶部粘性导航栏 -->
+  <nav class="sticky-nav" aria-label="章节导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="boat-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11"></path>
+            <path d="M12 4l6 8h-6"></path>
+            <path d="M3 16h18l-2.5 3.5a2 2 0 0 1-1.6.8H7.1a2 2 0 0 1-1.6-.8L3 16z"></path>
+          </svg>
+        </span>
+        <span class="nav-brand-name">见舟手记</span>
+        <span class="seal-stamp">0-1实操手册</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link switch-part" href="./index.html">← 上篇：安装登录</a>
+        <a class="nav-link active" href="#step1">选界面</a>
+        <a class="nav-link" href="#step2">认布局</a>
+        <a class="nav-link" href="#step3">权限模型</a>
+        <a class="nav-link" href="#step4">语音/@/引用</a>
+        <a class="nav-link" href="#step5">实战演示</a>
+        <a class="nav-link" href="#step6">斜杠指令</a>
+        <a class="nav-link" href="#step7">插件与定时</a>
+        <a class="nav-link" href="#step8">排障清单</a>
+        <a class="nav-link" href="#contact">关于见舟</a>
+      </div>
+
+      <div class="nav-tools">
+        <button class="tool-btn" id="fontToggle" type="button">大字模式</button>
+        <button class="tool-btn print-btn" type="button" onclick="window.print()">存 PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+    <!-- 上下篇导航条 -->
+    <div class="series-bar">
+      <span><strong>系列教程上下篇</strong>：先按上篇完成软件安装与账号登录，再按本篇（下篇）0 到 1 上手用透反重力</span>
+      <div class="series-links">
+        <a class="series-pill" href="./index.html">上篇：安装配置 · 卡密拆解 · 2FA/RT登录</a>
+        <span class="series-pill current">下篇：0-1 小白真实界面实操手册（当前）</span>
+      </div>
+    </div>
+
+    <!-- 卷首导语 -->
+    <header class="hero-banner" id="intro">
+      <div class="hero-kicker">
+        <div class="author-tag">
+          <span class="seal-stamp">见舟整理</span>
+          <span>Google Antigravity（反重力）从 0 到 1 真实界面实操图文手册</span>
+        </div>
+        <div class="trust-pill">18 张官方真实界面截图 · 点击任意图片可全屏放大</div>
+      </div>
+
+      <h1 class="hero-title">Google Antigravity（反重力）从 0 到 1 小白实操图文手册</h1>
+      <p class="hero-sub">
+        由 <strong>见舟</strong> 免费整理分享。不画假界面、不扯虚概念，全程采用 <strong>Google Antigravity 官方真实软件界面截图</strong>，逐个把屏幕上你能看到的英文按钮翻译成大白话，手把手带你完成从<strong>选对版本、切换简洁办公界面、划好安全项目文件夹、开口语音派活，到装插件与设自动定时任务</strong>的完整上手流程。
+      </p>
+
+      <!-- 快速目录跳转 -->
+      <div class="toc-grid">
+        <a class="toc-card" href="#step0"><span class="toc-idx">零</span>下载哪一版？</a>
+        <a class="toc-card" href="#step1"><span class="toc-idx">壹</span>选简洁办公界面</a>
+        <a class="toc-card" href="#step2"><span class="toc-idx">贰</span>认全界面建文件夹</a>
+        <a class="toc-card" href="#step3"><span class="toc-idx">叁</span>选模型调4档权限</a>
+        <a class="toc-card" href="#step4"><span class="toc-idx">肆</span>@点名/引用/语音</a>
+        <a class="toc-card" href="#step5"><span class="toc-idx">伍</span>计划/浏览器/PDF</a>
+        <a class="toc-card" href="#step6"><span class="toc-idx">陆</span>8个斜杠指令速查</a>
+        <a class="toc-card" href="#step7"><span class="toc-idx">柒</span>插件市场与定时</a>
+      </div>
+
+      <div class="hero-meta-bar">
+        <span class="meta-chip">适用系统：Windows 10/11 · macOS 13+ · Linux</span>
+        <span class="meta-chip">语言说明：界面按钮为英文，但对话全程说中文</span>
+        <span class="meta-chip">看不清小字？点右上角「大字模式」，截图均可点击放大</span>
+      </div>
+    </header>
+
+    <!-- 第零节：认识反重力 & 选对版本 -->
+    <section class="panel" id="step0">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">零</span>
+          <span>先搞懂反重力是什么，以及官网该下载哪一版</span>
+        </h2>
+        <span class="channel-badge badge-teal">安装前必看 · 避免下错版本</span>
+      </div>
+
+      <div class="callout c-teal">
+        <div class="callout-title">一句话看懂区别：反重力（Antigravity）和网页版 ChatGPT / 豆包有何不同？</div>
+        <p>
+          网页聊天 AI 只能“动嘴给建议”，文件还得你自己翻、网页还得你自己查；<strong>Google Antigravity 是装在你电脑里的“真干活智能体”</strong>——你把电脑里某个文件夹授权给它后，它能<strong>直接读写里面的文件、在右侧内置浏览器替你查网页、直接看 PDF 和表格、先交计划书再动手，还能连上 Google 文档/日历/Notion 并按闹钟定时值班</strong>。
+        </p>
+      </div>
+
+      <p>
+        官方下载地址：<a href="https://antigravity.google/download" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">https://antigravity.google/download</a>（账号登录、卡密拆解与网络代理准备请先看 <a href="./index.html" style="color:var(--cinnabar);font-weight:700;">上篇：安装与登录指南</a>）。官网常见有 3 种形态，<strong>普通人和小白直接认准第一个：Antigravity App（桌面端）</strong>：
+      </p>
+
+      <div class="grid-3">
+        <div class="box-card highlight">
+          <span class="chip chip-teal">⭐ 小白 / 办公首选</span>
+          <h4>1. Antigravity App（桌面端）</h4>
+          <p><strong>安装：</strong>Windows 下 <code class="inline">Antigravity-x64.exe</code> 双击安装；Mac 苹果芯片下 <code class="inline">Antigravity.dmg</code> 拖进应用程序。</p>
+          <p><strong>特点：</strong>界面干净像聊天软件，支持简洁办公布局、实时语音通话、内置浏览器、PDF 预览和插件市场。<strong>本手册全程教它！</strong></p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-ochre">写代码 / 开发者用</span>
+          <h4>2. Antigravity IDE（编辑器版）</h4>
+          <p><strong>特点：</strong>左边是密密麻麻的代码编辑区（类似 VS Code），右边才是 AI 对话栏（见下方真图对比）。</p>
+          <p><strong>适合谁：</strong>程序员，或以后你想亲手改代码时再用。</p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-gray">纯黑框 · 小白跳过</span>
+          <h4>3. Antigravity CLI（agy）</h4>
+          <p><strong>特点：</strong>没有图形按钮，纯靠在终端黑框里敲命令操作。</p>
+          <p><strong>适合谁：</strong>习惯敲命令行的资深开发者。普通小白完全不需要装它。</p>
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图对照：这就是 Antigravity IDE（代码编辑器版）长啥样——小白别下混了！</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大查看</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/18-ide-view.png" alt="Antigravity IDE 真实界面截图" loading="lazy" data-cap="Antigravity IDE 真实界面：顶部有 File/Edit/Terminal 等开发菜单，左边是代码区，右边是 Agent 对话栏。日常办公优先使用更简洁的 Antigravity App 桌面端。" />
+        </div>
+        <div class="shot-notes">
+          <strong>如何一眼区分？</strong>如果顶部出现一排 <code class="btn-name">File Edit Selection View Go Run Terminal Help</code> 菜单栏，那就是 <strong>Antigravity IDE</strong>（按 <kbd>Ctrl + L</kbd> 呼出右边 AI）。而<strong>普通人日常上手，推荐用下面第壹节展示的 Antigravity App 桌面端</strong>，界面简单得多！
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一节：首次打开选界面 -->
+    <section class="panel" id="step1">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">壹</span>
+          <span>首次打开软件：千万选对“小白简洁界面”！</span>
+        </h2>
+        <span class="channel-badge badge-jade">决定你看到的是清爽助手还是满屏开发按钮</span>
+      </div>
+
+      <p>
+        装好 <strong>Antigravity App</strong> 并在浏览器里完成 Google 账号登录后，第一次进入会跳出引导页面，问你平时主要做什么工作（<code class="inline">What best describes your work?</code>）。<strong>请直接对照下方真实截图点：</strong>
+      </p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 1：首次登录后的身份选择界面</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/01-onboarding-role.png" alt="首次打开 Antigravity App 身份选择真实截图" loading="lazy" data-cap="首次登录界面：普通人/非程序员请点中间上方的 Knowledge Work，再点底部蓝色 Continue 按钮。" />
+        </div>
+        <div class="shot-notes">
+          <strong>照图点哪里？</strong>
+          <ul class="shot-map">
+            <li>如果你平时是整理文件、写报告、做表格、查资料、生活办公，<strong>不要点第一个 Software Engineering（软件工程）</strong>，直接点击图中亮蓝框的 <code class="btn-name">Knowledge Work</code>（知识办公）！</li>
+            <li>选好后，点击最下面蓝色的大按钮 <code class="btn-name">Continue</code>（继续），再确认使用条款即进入主界面。</li>
+            <li><strong>选 Knowledge Work 有什么好处？</strong>软件会自动把 Git 分支、终端黑框、代码对比这些普通人完全用不上的开发按钮全部藏起来，界面瞬间清爽一半，弹窗提示也会变成更容易读懂的简明大白话！</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>进入主界面后，首页框里的每个按钮是什么意思？</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 2：进入首页后真实看到的输入框与推荐卡片</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/02-home-starter.png" alt="Antigravity App 首页输入框真实截图" loading="lazy" data-cap="首页输入框逐项对照：上方是 3 条新手推荐任务，下方是核心操作框。" />
+        </div>
+        <div class="shot-notes">
+          <strong>把框里的每个英文逐个翻译给你看：</strong>
+          <ul class="shot-map">
+            <li><strong>最上方 3 行带图标的文字</strong>：系统给新手准备的一键体验示例（查日程、读网盘笔记、把文档做 PPT），不想用直接忽略即可。</li>
+            <li><code class="btn-name">No Project ▾</code>（左上角）：显示当前有没有绑定电脑文件夹。现在是“未选项目”，第贰节就教你点它绑定专用文件夹。</li>
+            <li><code class="inline">Ask anything, @ to mention, / for actions</code>（中间空白处）：<strong>打字区！</strong>直接打中文吩咐它干活，或者把图片、PDF、Excel 直接拖进这个框。</li>
+            <li><code class="btn-name">+</code>（左下角加号）：点它从电脑里挑图片或文件传给 AI。</li>
+            <li><code class="btn-name">Gemini 4 ... Medium ^</code>（左下角模型名）：当前使用的 AI 大脑，点它可以换模型和思考深度。</li>
+            <li><code class="btn-name">🔒 Default ^</code>（右下角小锁头）：<strong>安全权限快捷开关</strong>，第叁节详细讲。</li>
+            <li><strong>最右下角白色圆形声波按钮</strong>：点一下直接进入<strong>实时语音对话模式</strong>（像打电话一样说话让 AI 干活，第肆节专门讲）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>万一刚才手快选错了，满屏都是开发按钮怎么改回来？</h3>
+      <p>完全没关系！按快捷键 <kbd>Ctrl + ,</kbd>（苹果电脑按 <kbd>Cmd + ,</kbd>），或点左下角 <code class="btn-name">Settings</code>，随时一键切回简洁办公布局，<strong>立刻生效，无需重启</strong>：</p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 3：Settings &gt; General &gt; Interface Layout 随时切换简洁办公界面</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/03-settings-layout.png" alt="Settings General Interface Layout 真实截图" loading="lazy" data-cap="在 Settings > General > Interface Layout 中，点左边 Knowledge Work 即可切回简化办公界面。" />
+        </div>
+        <div class="shot-notes">
+          左侧栏确认选在 <code class="btn-name">General</code> → 在右边 <code class="btn-name">Interface Layout</code> 下方点左边的 <code class="btn-name">Knowledge Work</code> 即可。以后想看完整开发功能随时点右边 <code class="btn-name">Software Engineering</code> 切回。
+          <br /><span style="color:var(--ink-3);font-size:0.82rem;">注：仅个人 Google 账号（v2.30+）支持切换界面布局；企业/商业账号默认固定为 Software Engineering 布局。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二节：认全布局 & 建立安全项目文件夹 -->
+    <section class="panel" id="step2">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">贰</span>
+          <span>认全真实界面 &amp; 建立你的第一个“安全项目文件夹”</span>
+        </h2>
+        <span class="channel-badge badge-teal">划好安全工作区 · 防误删核心</span>
+      </div>
+
+      <h3>1. 看懂左侧导航栏（一共就 4 块）</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 4：左侧边栏核心入口真实截图</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage narrow">
+          <img src="./assets/screenshots/15-sidebar-customizations.png" alt="Antigravity App 左侧边栏真实截图" loading="lazy" data-cap="左侧栏从上到下依次是：+ New Conversation、Automations、Customizations、Projects 列表。" />
+        </div>
+        <div class="shot-notes">
+          <ul class="shot-map" style="margin-top:0;">
+            <li><code class="btn-name">+ New Conversation</code>（新建对话）：<strong>最重要习惯！</strong>换一件新事情（比如刚才整理账单，现在写旅游攻略），一定先点这里开新窗口，别全堆在一个对话里。</li>
+            <li><code class="btn-name">Automations</code>（自动化定时任务）：用来管理每天/每周按时自动跑的后台任务（第柒节细讲）。</li>
+            <li><code class="btn-name">Customizations</code>（自定义与插件中心）：装插件（Google 文档/Notion 等）、看技能与规则都在这里（第柒节细讲）。</li>
+            <li><code class="btn-name">Projects</code>（项目列表）：下面列着你授权给 AI 的文件夹。注意看 <code class="btn-name">Projects</code> 这一行最右边的<strong>“带加号的文件夹图标”</strong>，点它就能添加新文件夹！</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2. 手把手 3 步：建立你的“安全工作区文件夹”</h3>
+      <div class="callout c-red">
+        <div class="callout-title">新手铁律：绝对不要把整个 C 盘、整个桌面或存满全家福的根目录直接加进 Projects！</div>
+        <p>Antigravity 默认允许 AI 直接读写<strong>当前打开的项目文件夹</strong>里的文件，而项目以外的电脑文件默认受保护。因此最稳妥的做法是专门建一个空文件夹当“办公桌”，要处理什么文件先复制一份放进去！</p>
+      </div>
+
+      <ol class="steps-ol">
+        <li>
+          <div class="s-num">1</div>
+          <div class="s-body"><strong>在电脑 D 盘（或 E 盘）建一个专用文件夹：</strong>打开“此电脑”→ 进入 D 盘 → 右键新建文件夹，起名叫 <code class="inline">AI办公桌</code>。</div>
+        </li>
+        <li>
+          <div class="s-num">2</div>
+          <div class="s-body"><strong>把文件夹绑定到 Antigravity：</strong>点左侧栏 <code class="btn-name">Projects</code> 右侧的<strong>加号文件夹图标</strong>（或在首页输入框点 <code class="btn-name">No Project ▾</code>），选中 <code class="inline">D:\AI办公桌</code> 确定。</div>
+        </li>
+        <li>
+          <div class="s-num">3</div>
+          <div class="s-body"><strong>以后要 AI 处理什么，复制一份丢进去：</strong>比如要整理 20 张发票、分析 1 份 Excel 或读 1 份合同，把副本放进 <code class="inline">D:\AI办公桌</code>，原件留着，怎么试都不怕出错！</div>
+        </li>
+      </ol>
+
+      <h3>3. 看懂中间对话区 + 右侧 Overview 总览面板与多标签页</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 5：对话进行时的完整主界面与右上角 Overview 总览面板</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/06-overview-panel.png" alt="Antigravity App 对话与右上角 Overview 总览面板真实截图" loading="lazy" data-cap="中间是对话与计划卡片，右上角是 Overview 面板（按 Ctrl+Alt+O 可随时开关）。" />
+        </div>
+        <div class="shot-notes">
+          <strong>看右上角的 <code class="btn-name">Overview</code> 面板（快捷键 <kbd>Ctrl + Alt + O</kbd> 开关）：</strong>
+          <ul class="shot-map">
+            <li><code class="btn-name">Files</code>（Knowledge Work 模式下叫 <code class="btn-name">Folders</code>）：点开直接浏览项目文件夹里的文件，点哪个就在右边预览哪个。</li>
+            <li><code class="btn-name">Artifacts</code>（成果文档）：AI 帮你写的计划书（Implementation Plan）、总结报告（Walkthrough）都会列在这里。</li>
+            <li><code class="btn-name">Plugins</code>：查看已安装插件提供的侧边栏视图。</li>
+            <li><em>注：在 Knowledge Work 简洁模式下，Overview 会在产生文档/成果后才自动出现，且会自动隐藏 Review 和 Terminal 这些开发者选项。</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 6：右侧多标签页（像浏览器一样同时开文档、网页、文件）</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/07-side-panel-tabs.png" alt="右侧 Side Panel 新建标签页真实截图" loading="lazy" data-cap="按 Ctrl+Shift+B 可开关右侧栏；点标签栏上的 +（或按 Ctrl+T）可搜索文件、打开内置浏览器或查看成果。" />
+        </div>
+        <div class="shot-notes">
+          <strong>三个超顺手快捷键：</strong><kbd>Ctrl + Shift + B</kbd>（隐藏/展开右侧面板）、<kbd>Ctrl + T</kbd>（在右侧新建标签页，可直接输网址开内置浏览器或点 <code class="btn-name">Open File</code> 找文件）、<kbd>Ctrl + W</kbd>（关闭当前标签页）。Mac 把 Ctrl 换成 Cmd。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三节：选模型与4档权限 -->
+    <section class="panel" id="step3">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no c-red">叁</span>
+          <span>选对 AI 大脑 &amp; 调好 4 档安全权限</span>
+        </h2>
+        <span class="channel-badge badge-red">防误操作核心 · 小白切勿选 Turbo</span>
+      </div>
+
+      <h3>1. 四档安全权限（Permission Preset）到底该选哪个？</h3>
+      <p>
+        既可以在 <strong><code class="btn-name">Settings</code> → <code class="btn-name">General</code> → <code class="btn-name">Global Permissions</code></strong> 里统一设置，也可以直接点<strong>输入框右下角小锁头（如 <code class="btn-name">🔒 Default ^</code>）</strong>随时切换：
+      </p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 7：设置里的 4 档权限预设（Settings &gt; Global Permissions）</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/04-permissions-settings.png" alt="Settings Global Permissions 权限预设真实截图" loading="lazy" data-cap="Settings 里的四档权限：Request Review、Default、Auto、Turbo；下方还有 Plan Review Policy（计划书审批策略）。" />
+        </div>
+        <div class="shot-notes">
+          <strong>最下方还有一项 <code class="btn-name">Plan Review Policy</code></strong>，保持默认的 <code class="btn-name">Always Ask</code>（总是先问我）即可——AI 写完计划书一定会停下来等你点头，不会自作主张乱动！
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 8：更方便！直接点输入框右下角小锁头随时切权限</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/05-permissions-composer.png" alt="输入框右下角权限切换菜单真实截图" loading="lazy" data-cap="点输入框右下角 🔒 Default ^，立刻弹出四档权限菜单，无需进设置页面。" />
+        </div>
+        <div class="shot-notes">对照图里的 4 个英文选项，记住下面这张白话表：</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">屏幕上的英文</th>
+              <th style="width:22%;">大白话意思</th>
+              <th style="width:40%;">它具体怎么保护你？</th>
+              <th style="width:18%;">小白建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="btn-name">Request Review</code></td>
+              <td><strong>步步请示（最谨慎）</strong></td>
+              <td>AI 只要想运行任何电脑命令、联网或调用插件，<strong>每一次都弹窗停下来等你点 Allow</strong>。</td>
+              <td><span class="chip chip-jade">极谨慎新手可选</span></td>
+            </tr>
+            <tr>
+              <td><code class="btn-name">Default</code></td>
+              <td><strong>默认推荐（平衡安全）</strong></td>
+              <td>普通小命令关在“安全沙盒”里跑（不能联网、不能出文件夹）；凡是涉及<strong>联网、动项目外文件、敏感操作</strong>，立刻弹窗问你！</td>
+              <td><span class="chip chip-teal">⭐ 最推荐默认</span></td>
+            </tr>
+            <tr>
+              <td><code class="btn-name">Auto</code></td>
+              <td><strong>智能放行（省心进阶）</strong></td>
+              <td>系统自动评估：安全、可撤销的操作直接跑；有删除风险、不可逆的操作依然停下来问你。</td>
+              <td><span class="chip chip-ochre">用熟以后再切</span></td>
+            </tr>
+            <tr>
+              <td><code class="btn-name">Turbo</code></td>
+              <td><strong>全放行无限制（高危）</strong></td>
+              <td>关闭沙盒，AI 可读写全电脑文件、直接运行命令不询问！</td>
+              <td><span class="chip chip-red">❌ 小白禁止选</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout c-ochre">
+        <div class="callout-title">遇到权限确认弹窗怎么判断？记住 16 字口诀</div>
+        <p><strong>“查看新建放心点，删改覆盖看两眼；英文命令看不懂，先点拒绝再问它！”</strong><br />如果弹窗里看不懂 AI 想干啥，直接点 <strong>Deny（拒绝）</strong>，然后在输入框问它：“你刚才想执行的命令是干什么的？会删我的文件吗？”问清楚再让它重做。</p>
+      </div>
+
+      <h3>2. 输入框左下角的“模型（Model）”怎么选？</h3>
+      <p>点输入框左下角的模型名字（例如 <code class="btn-name">Gemini 4 ... Medium ^</code>），可切换模型与思考深度（<code class="inline">Low / Medium / High / Extra</code>）：</p>
+      <div class="grid-3">
+        <div class="box-card">
+          <span class="chip chip-jade">免费版 &amp; 日常快手</span>
+          <h4>Gemini 4 Hydrogen</h4>
+          <p>所有账号都能用（免费版默认）。速度快、省额度，整理文件、日常问答、改文字、写小工具足够顺手。</p>
+        </div>
+        <div class="box-card highlight">
+          <span class="chip chip-teal">⭐ Pro / Ultra 最省心</span>
+          <h4>Orchestrator（协同调度）</h4>
+          <p>付费版强烈推荐！自动用最强旗舰（如 Neon/Carbon）当“总指挥”写方案和验收，再派快模型（Hydrogen）干细活，又准又快！</p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-ochre">硬核深度烧脑</span>
+          <h4>Gemini 4 Neon / Carbon</h4>
+          <p>付费版顶级大脑，可把思考深度调到 <code class="inline">High</code> 或 <code class="inline">Extra</code>。适合读超长复杂资料、做完整系统方案、解疑难问题。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四节：日常必用操作技巧 -->
+    <section class="panel" id="step4">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no c-jade">肆</span>
+          <span>真正上手干活！@点名、划词引用与“直接开口说话”</span>
+        </h2>
+        <span class="channel-badge badge-jade">长辈/打字慢最爱 · 直接语音派活</span>
+      </div>
+
+      <h3>技巧 1：用 <code class="inline">@</code> 精准点名文件/插件（不用手打复杂路径）</h3>
+      <p>想让 AI 只改某一个文件、或者调用某个插件，在输入框敲英文符号 <code class="inline">@</code>（Shift + 2），马上弹出真实列表，打几个字母就能筛选：</p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 9：输入 @ 弹出的真实选择菜单（规则 / 插件 / 文件夹 / 文件）</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/08-at-mention.png" alt="输入框打出 @ 弹出菜单真实截图" loading="lazy" data-cap="输入 @ 后自动分类列出 Rules（规则）、Plugins（插件）、Files（文件与文件夹），点选或按回车即可插入。" />
+        </div>
+        <div class="shot-notes">
+          <strong>实用小窍门：</strong>想发照片、截图或 PDF 合同，直接点输入框左下角的 <code class="btn-name">+</code> 按钮，或者用鼠标<strong>把文件拖进输入框</strong>，截图后按 <kbd>Ctrl + V</kbd> 也能直接贴进去！
+        </div>
+      </div>
+
+      <h3>技巧 2：AI 写太长，只想改其中一句？划词点 <code class="btn-name">Quote</code>！</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 10：鼠标选中任意一句话，点 Quote（快捷键 Ctrl+L / ⌘L）精准引用追问</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/09-quote-selection.png" alt="划词点击 Quote 引用追问真实截图" loading="lazy" data-cap="在 AI 回复、文件甚至内置网页里选中文字，点击浮出的 Quote 按钮，即可把这句话精准引到输入框里追问。" />
+        </div>
+        <div class="shot-notes">
+          点一下 <code class="btn-name">Quote</code>，选中的那段话就会自动带进输入框，接着打一句“把这句改成大白话”或“详细解释这一条”，AI 绝不会改错地方！
+        </div>
+      </div>
+
+      <h3>技巧 3：打字慢？直接用“语音听写”和“实时语音通话”！</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 11：认准输入框右下角的“麦克风”与“实时语音圆按钮”</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/10-voice-button.png" alt="输入框右下角麦克风和 Start Voice mode 按钮真实截图" loading="lazy" data-cap="小锁头右边有两个按钮：麦克风图标（语音转文字）和最右侧白色圆形声波按钮 Start Voice mode（实时语音通话）。" />
+        </div>
+        <div class="shot-notes">
+          <strong>两个声音按钮的区别：</strong>
+          <ul class="shot-map">
+            <li><strong>左边麦克风图标（快捷键 <kbd>Ctrl + M</kbd>）= 语音听写转文字</strong>：点一下说中文，实时变成文字打进输入框；再点一下停止，检查改完再发。</li>
+            <li><strong>最右边白色圆形声波按钮（<code class="btn-name">Start Voice mode</code>）= 实时语音通话</strong>：<strong>注意！只在输入框完全为空时才会显示</strong>（一打字就会变成蓝色发送箭头）。点一下它，就像给 AI 助理打电话，直接开口派活，它边干活边开口回复你！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 12：开启实时语音通话（Voice Mode）后的真实界面</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/11-voice-active.png" alt="Voice Mode 实时语音通话面板真实截图" loading="lazy" data-cap="语音通话接通后显示 Listening. Ask anything.，右上角依次为：静音自己、静音AI、调语速、折叠、红色 End 挂断。" />
+        </div>
+        <div class="shot-notes">
+          <strong>通话中怎么控？</strong>看到 <code class="inline">Listening. Ask anything.</code> 直接说中文布置任务，中途想叫停或改要求直接开口打断即可！右上角从左到右：<strong>麦克风</strong>（静音自己 <kbd>Alt+M</kbd>）、<strong>小喇叭</strong>（让 AI 静音只看文字）、<strong>仪表盘</strong>（调语速 0.75x～2x）、<strong>红色 <code class="btn-name">× End</code></strong>（结束通话）。涉及删除文件等高危操作禁止语音放行，必须你手点屏幕确认。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五节：审计划、内置浏览器、PDF与3个实战 -->
+    <section class="panel" id="step5">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no c-ochre">伍</span>
+          <span>看它真干活：审计划书、内置浏览器、读 PDF + 3 个实战</span>
+        </h2>
+        <span class="channel-badge badge-ochre">照抄下方指令 · 立刻体验真干活</span>
+      </div>
+
+      <h3>1. 干大活前用 <code class="inline">/plan</code>：先交计划书，你点头再动手</h3>
+      <p>遇到文件多、步骤复杂的任务，在指令开头加 <code class="inline">/plan</code>。AI 会先交出一张 <strong><code class="btn-name">Implementation Plan</code>（执行计划书）</strong>卡片并停下来等你审批：</p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 13：AI 生成的计划书卡片（审批通过后才显示 Proceeded 并开工）</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/14-plan-review.png" alt="Implementation Plan 计划书卡片与审批通过状态真实截图" loading="lazy" data-cap="点开 Implementation Plan 卡片可看详细步骤；确认无误点批准（或回复“同意继续”）后显示 Proceeded with Implementation Plan 开始干活。" />
+        </div>
+        <div class="shot-notes">
+          点开 <code class="btn-name">Implementation Plan</code> 卡片可在右侧栏细看步骤。哪一步不满意直接打字让它改；满意后点按钮批准（或回复“同意，开始做”），它才会动手修改文件！
+        </div>
+      </div>
+
+      <h3>2. 内置浏览器（Built-in Browser）：左聊右看，替你上网查资料、验网页</h3>
+      <p>个人 Google 账号（<code class="inline">v2.30+</code>）已原生内置浏览器，<strong>不用装 Chrome 插件、不用配环境</strong>！让它查动态网页或检查刚做好的本地网页，它会直接在软件右侧开浏览器标签页演示：</p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 14：左聊右看——AI 在右侧内置浏览器里直接打开网页并为你总结</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/12-built-in-browser.png" alt="内置浏览器与左侧对话并行真实截图" loading="lazy" data-cap="左边是 AI 对话与摘要，右边是内置浏览器真实打开的网页；右上角相机图标可一键截图发回给 AI。" />
+        </div>
+        <div class="shot-notes">
+          <strong>3 个贴心保护：</strong>① 标签页底部有红色 <code class="btn-name">Stop</code> 按钮，随时点停自己接管鼠标；② 遇到需要登录密码或付款的页面会自动暂停交给你，登完回一句“我登好了，继续”它再接着干；③ 地址栏右上角<strong>小相机图标</strong>可一键截屏发回输入框追问！
+        </div>
+      </div>
+
+      <h3>3. 内置 PDF 阅读器：不用切软件，边看 PDF 边让 AI 排雷</h3>
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 15：在右侧边栏直接打开 PDF 文档（底部带翻页、缩放工具条）</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage medium">
+          <img src="./assets/screenshots/13-pdf-viewer.png" alt="Antigravity 内置 PDF 阅读器真实截图" loading="lazy" data-cap="把 PDF 放进项目文件夹后，点右侧 Overview > Files/Folders 里的 PDF 文件即可直接内置阅读。" />
+        </div>
+        <div class="shot-notes">
+          把合同、说明书、体检报告放进 <code class="inline">AI办公桌</code> 后，右边直接翻页看原件，左边用 <code class="inline">@文件名.pdf</code> 让 AI 划重点、挑隐藏风险条款！
+        </div>
+      </div>
+
+      <h3>现在就动手！3 个零代码真实上手任务（一键复制即用）</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">实战 1（5 分钟）：把杂乱文件夹整理干净（先出方案、绝不删文件）</span>
+          <button class="copy-btn" type="button" data-copy="p-real-1">一键复制</button>
+        </div>
+        <pre class="prompt-content" id="p-real-1">/plan 请帮我扫描当前项目文件夹里的所有文件，按类型（如：图片、文档、表格、PDF、其他）设计一个分类整理方案。
+要求：
+1. 先给我看完整的分类对照表，等我同意后再移动文件；
+2. 绝对不要删除任何文件；
+3. 整理完顺便生成一份中文《文件目录清单.md》方便我以后查找。</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">实战 2（10 分钟）：读 PDF 合同 / 长文档，输出大白话避坑摘要</span>
+          <button class="copy-btn" type="button" data-copy="p-real-2">一键复制</button>
+        </div>
+        <pre class="prompt-content" id="p-real-2">请仔细阅读我拖进来的这份 PDF 文档（或用 @ 指定文件名），用完全不懂专业术语的普通人也能看懂的中文大白话，整理出：
+1. 这份文件最核心讲了什么（不超过 5 句话）；
+2. 对我来说最需要警惕的 3～5 个重点条款或风险点；
+3. 我接下来需要做的行动清单。
+请把结果保存为一份《重点阅读摘要.md》放在当前文件夹里。</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">实战 3（15 分钟）：零代码做专属大字家庭记账网页并直接预览</span>
+          <button class="copy-btn" type="button" data-copy="p-real-3">一键复制</button>
+        </div>
+        <pre class="prompt-content" id="p-real-3">请帮我在当前文件夹做一个单文件网页小工具，名字叫 家庭记账本.html。
+要求：
+1. 字体偏大、界面清爽护眼，支持记录日期、分类（买菜/水电/日用/医药/其他）、金额和备注；
+2. 自动计算今日合计与本月合计，并用彩色横条显示各类别占比；
+3. 数据保存在本地浏览器里（关闭重开不丢），支持删除记错的条目和一键导出 CSV 表格；
+4. 做完后请帮我用内置浏览器打开预览，检查界面布局正常且没有报错。</pre>
+      </div>
+    </section>
+
+    <!-- 第六节：8个必背斜杠指令 -->
+    <section class="panel" id="step6">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">陆</span>
+          <span>8 个必背斜杠指令 <code class="inline">/</code> 速查表</span>
+        </h2>
+        <span class="channel-badge badge-teal">输入框打 / 弹出真实菜单</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">输入指令</th>
+              <th style="width:20%;">它是干嘛的？</th>
+              <th style="width:35%;">什么时候用最顺手？</th>
+              <th style="width:28%;">真实用法示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline">/plan</code></td>
+              <td><strong>先出计划书</strong></td>
+              <td>做复杂整理、写长文、做网页前，强制 AI 先出方案等你审批，防止做一半跑偏。</td>
+              <td><code class="inline">/plan</code> 把 10 份笔记汇总成季度汇报</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/grill-me</code></td>
+              <td><strong>反过来采访我</strong></td>
+              <td>自己想法模糊说不清时！AI 每次问 1 个选择题（还附推荐答案）帮你捋清需求。</td>
+              <td><code class="inline">/grill-me</code> 我想做全家旅游攻略网页，先问我几个问题</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/browser</code></td>
+              <td><strong>派浏览器上网</strong></td>
+              <td>明确要求 AI 打开内置浏览器查动态页面、点按钮、截图或验证网页效果。</td>
+              <td><code class="inline">/browser</code> 打开刚才做的记账本测试记一笔</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/btw</code></td>
+              <td><strong>顺嘴插问一句</strong></td>
+              <td>AI 正埋头干大活时突然想问个小问题，不打断它也不弄乱当前聊天记录！</td>
+              <td><code class="inline">/btw</code> 你刚才说的那个表格在哪个文件夹？</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/compact</code></td>
+              <td><strong>压缩清理记忆</strong></td>
+              <td>同一个窗口聊很久变慢或记混时，输它一键提炼重点，腾出脑容量继续聊。</td>
+              <td>直接输入 <code class="inline">/compact</code> 按回车</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/learn</code></td>
+              <td><strong>沉淀成永久规矩</strong></td>
+              <td>刚纠正了 AI 一个习惯（如排版偏好、语言风格），用它提议写成永久规则或技能。</td>
+              <td><code class="inline">/learn</code> 记住以后报告都用简体中文大白话</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/automation</code></td>
+              <td><strong>建后台定时任务</strong></td>
+              <td>通过问答创建每天/每周自动运行的后台任务（关掉当前对话也会按时跑）。</td>
+              <td><code class="inline">/automation</code> 每周五下午5点自动汇总本周笔记</td>
+            </tr>
+            <tr>
+              <td><code class="inline">/schedule</code></td>
+              <td><strong>当前对话设提醒</strong></td>
+              <td>只在当前这个对话窗口里，过一会儿或按周期唤醒 AI 接着检查进度。</td>
+              <td><code class="inline">/schedule</code> 30分钟后提醒我检查下载文件夹</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout c-plum">
+        <div class="callout-title">实用组合技：<code class="inline">/plan /grill-me</code> 一起用！</div>
+        <p>遇到大事自己还没想透时，直接输入：<code class="inline">/plan /grill-me 我想做一个……</code>。AI 会先用几个简单选择题把你的真实需求问清楚，再自动整理成完整计划书等你拍板！</p>
+      </div>
+    </section>
+
+    <!-- 第七节：插件市场、规则家规与定时任务 -->
+    <section class="panel" id="step7">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no c-plum">柒</span>
+          <span>解锁完整实力：插件市场、规则家规与后台定时任务</span>
+        </h2>
+        <span class="channel-badge badge-plum">连云文档 / 日历 / Notion · 24小时自动值班</span>
+      </div>
+
+      <h3>1. 像逛手机应用商店一样装插件：点左侧 <code class="btn-name">Customizations</code></h3>
+      <p>点左侧栏 <code class="btn-name">Customizations</code>（公文包图标），右上角切换栏左边是 <strong><code class="btn-name">Marketplace</code>（插件市场）</strong>，右边是 <strong><code class="btn-name">Installed</code>（已安装管理）</strong>：</p>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 16：Customizations &gt; Marketplace 插件市场真实界面</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/16-marketplace.png" alt="Antigravity Marketplace 插件市场真实截图" loading="lazy" data-cap="顶部搜索框可搜插件；点击蓝色 + Add 或右侧 + 号即可一键安装 Google Docs / Sheets / Slides / Drive / Calendar / Notion 等插件。" />
+        </div>
+        <div class="shot-notes">
+          想让 AI 直接读写你的 Google 文档、表格、幻灯片、网盘、日历、Notion 或 Canva，不用懂代码：在顶部搜索名字 → 点蓝色 <code class="btn-name">+ Add</code>（或条目右侧 <code class="btn-name">+</code>）即可安装！
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-bar">
+          <span class="shot-title">真图 17：Customizations &gt; Installed 已安装插件与 Skills &amp; Rules 列表</span>
+          <span class="shot-zoom-hint">🔍 点击图片放大</span>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/screenshots/17-installed-plugins.png" alt="Installed 已安装插件与 Skills Rules 列表真实截图" loading="lazy" data-cap="带黄色 Sign in required 标记的插件需要点右侧三点菜单完成账号登录授权；下方直观列出所有已加载的 Skills & Rules。" />
+        </div>
+        <div class="shot-notes">
+          <strong>关键提醒：</strong>装完 Google Calendar、Google Docs 等需要账号的插件后，旁边会出现黄色 <code class="inline">Sign in required</code>（需要登录）。点一下在浏览器完成授权，以后就能直接用中文吩咐它查日程、改文档！
+        </div>
+      </div>
+
+      <h3>2. 用大白话分清软件里的 4 个高频词</h3>
+      <div class="grid-2">
+        <div class="box-card">
+          <span class="chip chip-ochre">Rules（规则 = 固定家规）</span>
+          <h4>贴在墙上每次都遵守的要求</h4>
+          <p>保存在全局 <code class="inline">~/.gemini/config/rules/</code> 或项目 <code class="inline">GEMINI.md</code>，每次对话自动生效，不用反复嘱咐“说中文、别乱删”。</p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-teal">Skills（技能 = 专项操作手册）</span>
+          <h4>干特定活才自动翻阅的 SOP</h4>
+          <p>平时不占脑子，提到相关任务时 AI 才自动读取对应 <code class="inline">SKILL.md</code> 按标准流程执行。</p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-jade">Plugins（插件 = 一键功能包）</span>
+          <h4>打包好的“应用商店安装包”</h4>
+          <p>一个插件通常打包好工具接口、技能手册与规则，点一下 <code class="btn-name">+ Add</code> 立刻获得全套能力。</p>
+        </div>
+        <div class="box-card">
+          <span class="chip chip-gray">MCP（连接协议 = 万能数据口）</span>
+          <h4>让 AI 连外部软件的底层接口</h4>
+          <p>像手机 Type-C 口。常用服务在插件市场里已自动配好 MCP，小白无需手写配置文件。</p>
+        </div>
+      </div>
+
+      <p><strong>懒人技巧：小白不用自己建文件！</strong>复制下面这段话发给 Antigravity，让它自动帮你建好“小白全局中文家规”：</p>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">一键让 AI 自动帮你配置“小白专属全局规则（Global Rule）”</span>
+          <button class="copy-btn" type="button" data-copy="p-real-rule">一键复制</button>
+        </div>
+        <pre class="prompt-content" id="p-real-rule">请帮我创建一条全局规则（保存到 ~/.gemini/config/rules/ 目录下），让以后你每次跟我对话都自动遵守以下 4 条要求：
+1. 全程使用通俗易懂的简体中文回复，如果提到软件里的英文按钮名称，请顺带用括号写出中文意思；
+2. 凡是涉及删除、覆盖或批量移动我的文件，动手前必须先列清单征求我同意；
+3. 除非我主动要求看代码，否则尽量不要刷屏发大段代码，直接告诉我结果做好了、文件放在哪儿、怎么打开看；
+4. 教我操作时请按“第 1 步、第 2 步、第 3 步”分点说明。</pre>
+      </div>
+
+      <h3>3. 设定后台自动定时任务（<code class="btn-name">Automations</code>）</h3>
+      <ol class="steps-ol">
+        <li>
+          <div class="s-num">1</div>
+          <div class="s-body"><strong>启动向导：</strong>点击左侧栏 <code class="btn-name">Automations</code> → 点 <code class="btn-name">Create with Prompt</code>（或直接输入 <code class="inline">/automation</code> 发送）。</div>
+        </li>
+        <li>
+          <div class="s-num">2</div>
+          <div class="s-body"><strong>回答频率与任务 + 选“现在试跑一次”：</strong>AI 会问你频率、具体几点（自动绑本地时区）和要干啥，并询问要不要先试跑一次（Test Run）——<strong>强烈建议同意试跑</strong>，因为后台无人值守时无法弹窗问你，试跑正好记录所需权限！</div>
+        </li>
+        <li>
+          <div class="s-num">3</div>
+          <div class="s-body"><strong>开启开关：</strong>新建任务默认放在 <code class="btn-name">Automations</code> 的 <code class="btn-name">Paused</code>（已暂停）分组。确认无误后把开关打开即可按时自动跑（也能随时点 <code class="btn-name">Run Now</code> 手动试跑）。</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 第八节：高频卡点排障 & 毕业清单 -->
+    <section class="panel" id="step8">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no c-red">捌</span>
+          <span>高频真实卡点排障 &amp; 上手毕业核对清单</span>
+        </h2>
+        <span class="channel-badge badge-ochre">8 个高频卡点 10 秒自查</span>
+      </div>
+
+      <h3>1. 怎么提需求一次到位？（4 要素公式）</h3>
+      <div class="grid-2">
+        <div class="box-card" style="background:var(--cinnabar-tint);border-color:var(--cinnabar-border);">
+          <span class="chip chip-red">❌ 含糊问法（容易翻车）</span>
+          <h4>“帮我整理一下那个表”</h4>
+          <p>没指明哪个文件、要整理成什么样、能不能改原件，AI 只能靠猜。</p>
+        </div>
+        <div class="box-card" style="background:var(--jade-tint);border-color:var(--jade-border);">
+          <span class="chip chip-jade">✅ 清晰问法（对象 + 材料 + 产出 + 约束）</span>
+          <h4>4 件事交代清楚</h4>
+          <p>我是普通办公用户；请读 <code class="inline">@3月账单.xlsx</code>；按类别算总账并做成大字网页图表存为 <code class="inline">账单总结.html</code>；<strong>不要改原 Excel</strong>！</p>
+        </div>
+      </div>
+
+      <h3>2. 新手最常碰到的 8 个真实问题排查</h3>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:34%;">遇到的真实情况</th>
+              <th style="width:66%;">原因与 10 秒解决方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>找不到白色圆形“实时语音按钮”？</strong></td>
+              <td>① 输入框只要打了字（哪怕空格）或挂了附件，语音按钮就会变成发送箭头——<strong>清空输入框</strong>就会重新出现；② 同一时间只允许一个对话开语音，检查别的对话是否开着。</td>
+            </tr>
+            <tr>
+              <td><strong>设置里找不到 Knowledge Work 切换？</strong></td>
+              <td>仅<strong>个人 Google 账号（App v2.30+）</strong>支持 <code class="inline">Settings &gt; General &gt; Interface Layout</code>；企业/商业账号默认固定为 Software Engineering。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 干着干着停住不动了？</strong></td>
+              <td>把对话滚到最底部看一眼，八成在等你点 <strong>Allow / Deny 权限确认卡片</strong>，或者正在等你审批 <code class="inline">Implementation Plan</code> 计划书！</td>
+            </tr>
+            <tr>
+              <td><strong>语音模式提示麦克风被拦截？</strong></td>
+              <td>Windows 进「设置 → 隐私和安全性 → 麦克风」允许桌面应用访问；Mac 进「系统设置 → 隐私与安全性 → 麦克风」勾选 Antigravity。</td>
+            </tr>
+            <tr>
+              <td><strong>开内置浏览器或联网没反应？</strong></td>
+              <td>检查对话框是否弹出网址访问确认提示（Allow executing actions on this URL?），并按 <a href="./index.html#network" style="color:var(--teal);font-weight:700;">上篇网络准备</a> 确认 TUN 代理畅通。</td>
+            </tr>
+            <tr>
+              <td><strong>装了 Google 文档/日历插件用不了？</strong></td>
+              <td>去左侧 <code class="btn-name">Customizations</code> → 右上角 <code class="btn-name">Installed</code>，看到黄色 <code class="inline">Sign in required</code> 点进去完成账号授权登录即可。</td>
+            </tr>
+            <tr>
+              <td><strong>聊了几十轮后变慢或记混上下文？</strong></td>
+              <td>同一件事想接着聊输入 <code class="inline">/compact</code> 压缩记忆；换了新事直接点左上角 <code class="btn-name">+ New Conversation</code> 开新对话。</td>
+            </tr>
+            <tr>
+              <td><strong>不小心把文件改乱了？</strong></td>
+              <td>立刻在输入框回复“请帮我把刚才改过的文件恢复原样”。好习惯：始终把副本放进 <code class="inline">AI办公桌</code> 再操作，原件永远不动！</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 实操毕业清单 -->
+      <div class="check-box">
+        <h3 style="margin:0 0 6px;padding:0;border:none;color:var(--jade);">小白 0 到 1 上手实操核对清单（可勾选，自动保存本地进度）</h3>
+        <p style="margin:0 0 11px;font-size:0.85rem;color:var(--ink-2);">每亲手在真实软件里做完一项就打个勾，走完 10 项你就能独立驾驭 Antigravity 解决日常工作与生活杂活！</p>
+        <div class="check-top">
+          <strong id="checkCount" style="color:var(--jade);font-size:0.88rem;">已完成 0 / 10 项</strong>
+          <div class="check-track"><div class="check-fill" id="checkBar"></div></div>
+        </div>
+        <div class="check-grid">
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r1" /><span>确认装的是 Antigravity App（没和 IDE / CLI 搞混）</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r2" /><span>已切到简洁的 <code class="inline">Knowledge Work</code> 布局（或会按 Ctrl+, 切换）</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r3" /><span>在 D 盘建好专用文件夹 <code class="inline">AI办公桌</code> 并加进左侧 <code class="inline">Projects</code></span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r4" /><span>确认右下角小锁头权限在 <code class="inline">Default</code> 或 <code class="inline">Request Review</code></span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r5" /><span>试过用 <code class="inline">@</code> 点名文件，或拖入图片/PDF 让它分析</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r6" /><span>试过划词点 <code class="inline">Quote</code>（Ctrl+L）精准追问某句话</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r7" /><span>试过麦克风语音听写（Ctrl+M）或白色圆按钮实时语音对话</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r8" /><span>用 <code class="inline">/plan</code> 体验过“先审计划书、点头再干活”的流程</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r9" /><span>在右侧边栏打开过内置浏览器或 PDF 阅读器查看成果</span></label>
+          <label class="check-item"><input class="grad-check" type="checkbox" data-key="r10" /><span>逛过 <code class="inline">Customizations &gt; Marketplace</code> 并给自己立好了中文家规</span></label>
+        </div>
+        <div class="grad-banner" id="gradBanner">
+          恭喜全部打通！你已经完全掌握了 Google Antigravity 的真实界面与核心操作流程！
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部关于见舟（与 index.html 完全一致） -->
+    <section class="panel contact-panel" id="contact">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="chapter-no">舟</span>
+          <span>关于见舟 · 关注与咨询</span>
+          <span class="seal-stamp">见舟</span>
+        </h2>
+        <span class="channel-badge badge-teal">免费教程分享 · 深度咨询请说明来意</span>
+      </div>
+
+      <div class="boundary-notice">
+        <div class="boundary-text">
+          本页面由 <strong>见舟</strong> 免费整理并公开分享，仅作为安装与使用参考教程，<strong>本人并非免费客服</strong>。日常安装、登录与界面操作请优先对照本系列上下篇图文步骤自助排查。<br />
+          如确有 <strong>深度咨询、疑难协助或合作需求</strong>，可添加微信联系 —— <strong class="em-red">非免费客服，白嫖勿扰，添加请直接说明来意</strong>。
+        </div>
+        <div class="wechat-quick">
+          <span class="wx-pill">微信：DST10209</span>
+          <button type="button" class="btn-primary" onclick="copyRawText('DST10209', '已复制见舟微信号：DST10209（请说明来意）')">复制微信号</button>
+        </div>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-card qr-featured">
+          <div class="qr-channel-tag">微信 · 见舟</div>
+          <div class="qr-img-wrap" onclick="openQrLightbox('./assets/contact/wechat-qr.png', '见舟微信二维码', '微信号：DST10209（非免费客服，白嫖勿扰，添加请说明来意）')">
+            <img src="./assets/contact/wechat-qr.png" alt="见舟微信二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">DST10209</div>
+          <div class="qr-hint">深度咨询 / 合作<br />非免费客服 · 白嫖勿扰</div>
+          <button type="button" class="btn-copy qr-mini-btn" onclick="copyRawText('DST10209', '已复制见舟微信号：DST10209')">复制微信号</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">抖音 · 见舟</div>
+          <div class="qr-img-wrap" onclick="openQrLightbox('./assets/contact/douyin-qr.png', '见舟抖音二维码', '抖音号：74683161410 · 扫码关注获取更多 AI 实用内容')">
+            <img src="./assets/contact/douyin-qr.png" alt="见舟抖音二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">74683161410</div>
+          <div class="qr-hint">AI 实战技巧与工作流<br />点击二维码可放大</div>
+          <button type="button" class="btn-copy qr-mini-btn" onclick="copyRawText('74683161410', '已复制见舟抖音号：74683161410')">复制抖音号</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">视频号 · 见舟AI赋能</div>
+          <div class="qr-img-wrap" onclick="openQrLightbox('./assets/contact/channels-qr.png', '见舟AI赋能 视频号二维码', '微信扫码关注「见舟AI赋能」视频号')">
+            <img src="./assets/contact/channels-qr.png" alt="见舟AI赋能视频号二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">见舟AI赋能</div>
+          <div class="qr-hint">微信扫码关注视频号<br />同步更多 AI 工具分享</div>
+          <button type="button" class="btn-ghost qr-mini-btn" onclick="openQrLightbox('./assets/contact/channels-qr.png', '见舟AI赋能 视频号二维码', '微信扫码关注「见舟AI赋能」视频号')">放大扫码</button>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-channel-tag">微信公众号</div>
+          <div class="qr-img-wrap" onclick="openQrLightbox('./assets/contact/official-account-qr.jpg', '见舟公众号二维码', '微信扫码关注公众号，获取图文教程与更新通知')">
+            <img src="./assets/contact/official-account-qr.jpg" alt="见舟公众号二维码" loading="lazy" />
+          </div>
+          <div class="qr-id">扫码关注</div>
+          <div class="qr-hint">图文教程与方法归档<br />点击二维码可放大</div>
+          <button type="button" class="btn-ghost qr-mini-btn" onclick="openQrLightbox('./assets/contact/official-account-qr.jpg', '见舟公众号二维码', '微信扫码关注公众号，获取图文教程与更新通知')">放大扫码</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <div class="footer-sign">
+        <span>一叶见舟 · 免费分享</span>
+        <span class="seal-stamp">见舟</span>
+      </div>
+      <div>
+        本手册全部 18 张界面截图均取自 Google Antigravity 官方文档真实画面，纯静态运行不收集任何信息 ·
+        <a href="./index.html">返回上篇（安装与登录指南）</a> ·
+        <a href="https://github.com/tangchengjiao/antigravity-guide" target="_blank" rel="noopener">GitHub / antigravity-guide</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 真实截图全屏放大灯箱 -->
+  <div id="shotLightbox" class="shot-lightbox" onclick="closeShotLightbox()" role="dialog" aria-modal="true" aria-label="界面截图放大预览">
+    <img id="shotLbImg" src="" alt="" />
+    <div id="shotLbCap" class="shot-lightbox-cap"></div>
+  </div>
+
+  <!-- 二维码放大灯箱 -->
+  <div id="qrLightbox" class="qr-lightbox" onclick="closeQrLightbox()" role="dialog" aria-modal="true" aria-label="二维码预览">
+    <div class="qr-lightbox-card" onclick="event.stopPropagation()">
+      <div class="qr-lightbox-title" id="lbTitle"></div>
+      <img id="lbImg" src="" alt="二维码大图" />
+      <div class="qr-lightbox-sub" id="lbSub"></div>
+      <button type="button" class="btn-primary" onclick="closeQrLightbox()">关闭预览</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg || '已复制到剪贴板';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      window.copyRawText = function (text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg || '已复制到剪贴板'),
+            () => showToast(fallbackCopy(text) ? (successMsg || '已复制到剪贴板') : '复制失败，请手动选中复制')
+          );
+        } else {
+          showToast(fallbackCopy(text) ? (successMsg || '已复制到剪贴板') : '复制失败，请手动选中复制');
+        }
+      };
+
+      // 顶部阅读进度条
+      const progressBar = document.getElementById('readProgress');
+      function updateProgress() {
+        const top = window.scrollY || document.documentElement.scrollTop;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) progressBar.style.width = (h > 0 ? Math.min(100, (top / h) * 100) : 0).toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 护眼大字模式
+      const fontToggle = document.getElementById('fontToggle');
+      if (localStorage.getItem('agy_handbook_large_v2') === '1') {
+        document.documentElement.classList.add('large-text');
+        if (fontToggle) { fontToggle.classList.add('active'); fontToggle.textContent = '标准字号'; }
+      }
+      if (fontToggle) {
+        fontToggle.addEventListener('click', () => {
+          const on = document.documentElement.classList.toggle('large-text');
+          localStorage.setItem('agy_handbook_large_v2', on ? '1' : '0');
+          fontToggle.classList.toggle('active', on);
+          fontToggle.textContent = on ? '标准字号' : '大字模式';
+          showToast(on ? '已切换为护眼大号字体' : '已恢复标准字体');
+        });
+      }
+
+      // 真实截图放大灯箱
+      const shotLb = document.getElementById('shotLightbox');
+      const shotLbImg = document.getElementById('shotLbImg');
+      const shotLbCap = document.getElementById('shotLbCap');
+
+      document.querySelectorAll('.shot-stage img').forEach((img) => {
+        img.addEventListener('click', () => {
+          shotLbImg.src = img.src;
+          shotLbImg.alt = img.alt;
+          shotLbCap.textContent = img.getAttribute('data-cap') || img.alt || '';
+          shotLb.classList.add('open');
+        });
+      });
+
+      window.closeShotLightbox = function () {
+        if (shotLb) shotLb.classList.remove('open');
+      };
+
+      // 二维码灯箱
+      window.openQrLightbox = function (src, title, sub) {
+        document.getElementById('lbImg').src = src;
+        document.getElementById('lbTitle').textContent = title || '';
+        document.getElementById('lbSub').textContent = sub || '';
+        document.getElementById('qrLightbox').classList.add('open');
+      };
+      window.closeQrLightbox = function () {
+        document.getElementById('qrLightbox').classList.remove('open');
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeShotLightbox();
+          window.closeQrLightbox();
+        }
+      });
+
+      // 指令框一键复制
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.getAttribute('data-copy'));
+          if (!el) return;
+          window.copyRawText(el.innerText.trim(), '已复制！切到 Antigravity 输入框按 Ctrl+V 粘贴发送');
+          const old = btn.textContent;
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.classList.remove('copied'); btn.textContent = old; }, 1600);
+        });
+      });
+
+      // 顶部导航滚动高亮
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+              }
+            });
+          },
+          { rootMargin: '-22% 0px -62% 0px', threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // 实操通关清单
+      const KEY = 'agy_handbook_checks_v2';
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { state = {}; }
+      const checks = Array.from(document.querySelectorAll('.grad-check'));
+      const countEl = document.getElementById('checkCount');
+      const fillEl = document.getElementById('checkBar');
+      const bannerEl = document.getElementById('gradBanner');
+
+      function renderChecks() {
+        let n = 0;
+        checks.forEach((c) => {
+          const ok = !!state[c.dataset.key];
+          c.checked = ok;
+          c.closest('.check-item')?.classList.toggle('done', ok);
+          if (ok) n++;
+        });
+        if (countEl) countEl.textContent = `已完成 ${n} / ${checks.length} 项`;
+        if (fillEl) fillEl.style.width = checks.length ? ((n / checks.length) * 100) + '%' : '0%';
+        if (bannerEl) bannerEl.classList.toggle('show', n === checks.length && checks.length > 0);
+      }
+
+      checks.forEach((c) => {
+        c.addEventListener('change', () => {
+          state[c.dataset.key] = c.checked;
+          localStorage.setItem(KEY, JSON.stringify(state));
+          renderChecks();
+        });
+      });
+      renderChecks();
+    })();
+  </script>
+</body>
+</html>

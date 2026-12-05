@@ -150,6 +150,53 @@
     }
     .nav-link:hover { background: var(--teal-tint); color: var(--teal); }
     .nav-link.active { background: var(--teal); color: #fcfbf8; }
+    .nav-link-ext {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--cinnabar-tint);
+      border: 1px solid var(--cinnabar-border);
+      color: var(--cinnabar);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-link-ext:hover { background: var(--cinnabar); color: #fcfbf8; }
+
+    /* 上下篇联动条 */
+    .series-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--ink-2);
+      box-shadow: var(--shadow-card);
+    }
+    .series-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.2px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: var(--card-soft);
+    }
+    .series-pill.current { background: var(--teal); color: #fcfbf8; border-color: var(--teal); }
+    .series-pill.next { background: var(--cinnabar-tint); color: var(--cinnabar); border-color: var(--cinnabar-border); }
+    .series-pill.next:hover { background: var(--cinnabar); color: #fcfbf8; }
 
     /* 主容器 */
     .container {
@@ -1174,11 +1221,21 @@
         <a class="nav-link" href="#troubleshoot">排障改区</a>
         <a class="nav-link" href="#advanced-risk">7天改密风控</a>
         <a class="nav-link" href="#contact">关于见舟</a>
+        <a class="nav-link-ext" href="./handbook.html">下篇：0-1上手手册 →</a>
       </div>
     </div>
   </nav>
 
   <div class="container" id="top">
+    <!-- 上下篇导航条 -->
+    <div class="series-bar">
+      <span><strong>系列教程上下篇</strong>：已装好软件并登录成功？直接点右侧进入 0-1 真实界面实操手册</span>
+      <div class="series-links">
+        <span class="series-pill current">上篇：安装配置 · 卡密拆解 · 2FA/RT登录（当前）</span>
+        <a class="series-pill next" href="./handbook.html">下篇：0-1 小白真实界面实操手册（18张真图） →</a>
+      </div>
+    </div>
+
     <!-- 卷首导语 -->
     <header class="hero-banner">
       <div class="hero-kicker">
@@ -2120,7 +2177,7 @@
       });
 
       /* ---------------- Sticky Nav Active Highlight ---------------- */
-      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
       const sections = navLinks
         .map(link => document.querySelector(link.getAttribute('href')))
         .filter(Boolean);
